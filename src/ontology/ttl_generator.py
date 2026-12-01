@@ -58,39 +58,37 @@ def generate_ttl(
     )
 
     #
-    # Build metadata by entity
+    # Build lookup metadata
     #
 
     entity_fields = defaultdict(list)
     entity_synonyms = defaultdict(set)
     entity_measures = defaultdict(list)
 
-    #
-    # Fields
-    #
-
     for field in fields:
 
-        entity_fields[
-            field.entity
-        ].append(field)
+        entity_fields[field.entity].append(
+            field
+        )
 
         for synonym in field.synonyms:
 
-            entity_synonyms[
-                field.entity
-            ].add(
-                synonym
-            )
+            if synonym:
 
-    #
-    # Simple KPI mapping
-    #
+                entity_synonyms[
+                    field.entity
+                ].add(
+                    synonym
+                )
 
     entity_names = [
         entity.name
         for entity in entities
     ]
+
+    #
+    # KPI Mapping
+    #
 
     for measure in measures:
 
@@ -115,7 +113,7 @@ def generate_ttl(
                 )
 
     #
-    # ENTITIES ONLY
+    # ENTITIES
     #
 
     for entity in entities:
@@ -124,17 +122,7 @@ def generate_ttl(
             entity.name
         )
 
-        lines.append(
-            f"mmcg:{entity_name}"
-        )
-
-        lines.append(
-            "    rdf:type owl:Class ;"
-        )
-
-        lines.append(
-            f'    rdfs:label "{clean_text(entity.name)}" ;'
-        )
+        description_parts = []
 
         #
         # Fields
@@ -149,18 +137,18 @@ def generate_ttl(
 
         if fields_for_entity:
 
-            field_names = sorted(
-                list(
-                    set(
-                        field.field
-                        for field in fields_for_entity
-                    )
-                )
+            description_parts.append(
+                "Fields:"
             )
 
-            lines.append(
-                f'    mmcg:hasFields "{clean_text(", ".join(field_names[:50]))}" ;'
-            )
+            for field in sorted(
+                fields_for_entity,
+                key=lambda x: x.field
+            )[:30]:
+
+                description_parts.append(
+                    f"- {field.field}"
+                )
 
         #
         # Synonyms
@@ -177,9 +165,19 @@ def generate_ttl(
 
         if synonyms:
 
-            lines.append(
-                f'    mmcg:synonyms "{clean_text(", ".join(synonyms[:50]))}" ;'
+            description_parts.append(
+                ""
             )
+
+            description_parts.append(
+                "Business Terms:"
+            )
+
+            for synonym in synonyms[:30]:
+
+                description_parts.append(
+                    f"- {synonym}"
+                )
 
         #
         # Measures
@@ -194,24 +192,34 @@ def generate_ttl(
 
         if measures_for_entity:
 
-            measure_names = [
-                measure.name
-                for measure
-                in measures_for_entity
-            ]
-
-            lines.append(
-                f'    mmcg:measures "{clean_text(", ".join(measure_names))}" ;'
+            description_parts.append(
+                ""
             )
 
-        lines[-1] = lines[-1].rstrip(";")
+            description_parts.append(
+                "Measures:"
+            )
 
-        lines.append(
-            "."
+            for measure in measures_for_entity:
+
+                description_parts.append(
+                    f"- {measure.name}"
+                )
+
+        description = clean_text(
+            " ".join(
+                description_parts
+            )
         )
 
-        lines.append(
-            ""
+        lines.extend(
+            [
+                f"mmcg:{entity_name}",
+                "    rdf:type owl:Class ;",
+                f'    rdfs:label "{clean_text(entity.name)}" ;',
+                f'    rdfs:comment "{description}" .',
+                ""
+            ]
         )
 
     #
@@ -219,7 +227,43 @@ def generate_ttl(
     #
 
     lines.append(
-        "# Relationships"
+        "# OBJECT PROPERTIES"
+    )
+
+    lines.append(
+        ""
+    )
+
+    seen_relationships = set()
+
+    for relationship in relationships:
+
+        relation = clean_name(
+            relationship.relationship
+        )
+
+        if relation in seen_relationships:
+            continue
+
+        seen_relationships.add(
+            relation
+        )
+
+        lines.extend(
+            [
+                f"mmcg:{relation}",
+                "    rdf:type owl:ObjectProperty ;",
+                f'    rdfs:comment "{clean_text(relationship.description)}" .',
+                ""
+            ]
+        )
+
+    #
+    # LINKS
+    #
+
+    lines.append(
+        "# RELATIONSHIP LINKS"
     )
 
     lines.append(
@@ -245,34 +289,6 @@ def generate_ttl(
                 f"mmcg:{source}",
                 f"    mmcg:{relation}",
                 f"    mmcg:{target} .",
-                ""
-            ]
-        )
-
-    #
-    # Relationship metadata
-    #
-
-    seen = set()
-
-    for relationship in relationships:
-
-        relation = clean_name(
-            relationship.relationship
-        )
-
-        if relation in seen:
-            continue
-
-        seen.add(
-            relation
-        )
-
-        lines.extend(
-            [
-                f"mmcg:{relation}",
-                "    rdf:type owl:Class ;",
-                f'    rdfs:comment "{clean_text(relationship.description)}" .',
                 ""
             ]
         )
