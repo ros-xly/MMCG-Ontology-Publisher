@@ -3,7 +3,23 @@ import re
 
 def clean_name(value):
 
+    if value is None:
+        return "Unknown"
+
     value = str(value)
+
+    value = value.replace('"', '')
+    value = value.replace("'", '')
+    value = value.replace('[', '_')
+    value = value.replace(']', '_')
+    value = value.replace('(', '_')
+    value = value.replace(')', '_')
+    value = value.replace(',', '_')
+    value = value.replace('%', 'Percent')
+    value = value.replace('&', 'And')
+    value = value.replace('=', '_')
+    value = value.replace('/', '_')
+    value = value.replace('-', '_')
 
     value = re.sub(
         r'[^A-Za-z0-9_]',
@@ -17,16 +33,28 @@ def clean_name(value):
         value
     )
 
-    return value.strip("_")
+    value = value.strip('_')
+
+    if not value:
+        value = "Unknown"
+
+    if value[0].isdigit():
+        value = f"Field_{value}"
+
+    return value
 
 
 def clean_text(value):
+
+    if value is None:
+        return ""
 
     return (
         str(value)
         .replace('"', "'")
         .replace("\n", " ")
-        .replace("\r", "")
+        .replace("\r", " ")
+        .replace("\t", " ")
         .strip()
     )
 
@@ -50,7 +78,7 @@ def generate_ttl(
             "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .",
             "@prefix owl: <http://www.w3.org/2002/07/owl#> .",
             "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .",
-            "",
+            ""
         ]
     )
 
@@ -61,27 +89,38 @@ def generate_ttl(
     lines.append("# BUSINESS ENTITIES")
     lines.append("")
 
+    generated_entities = set()
+
     for entity in entities:
 
         entity_name = clean_name(
             entity.name
         )
 
+        if entity_name in generated_entities:
+            continue
+
+        generated_entities.add(
+            entity_name
+        )
+
         lines.extend(
             [
                 f"mmcg:{entity_name}",
                 "    rdf:type owl:Class ;",
-                f'    rdfs:comment "{entity.name} business entity." .',
+                f'    rdfs:comment "{clean_text(entity.name)} business entity." .',
                 ""
             ]
         )
 
     #
-    # Fields
+    # Data Dictionary
     #
 
     lines.append("# DATA DICTIONARY FIELDS")
     lines.append("")
+
+    generated_fields = set()
 
     for field in fields:
 
@@ -89,7 +128,14 @@ def generate_ttl(
             field.field
         )
 
-        description = clean_text(
+        if field_name in generated_fields:
+            continue
+
+        generated_fields.add(
+            field_name
+        )
+
+        definition = clean_text(
             field.definition
         )
 
@@ -97,10 +143,14 @@ def generate_ttl(
             [
                 f"mmcg:{field_name}",
                 "    rdf:type owl:Class ;",
-                f'    rdfs:comment "{description}" .',
+                f'    rdfs:comment "{definition}" .',
                 ""
             ]
         )
+
+        #
+        # Synonyms
+        #
 
         for synonym in field.synonyms:
 
@@ -108,11 +158,14 @@ def generate_ttl(
                 synonym
             )
 
+            if not synonym_name:
+                continue
+
             lines.extend(
                 [
                     f"mmcg:{synonym_name}",
                     "    rdf:type owl:Class ;",
-                    f'    rdfs:comment "Synonym for {field.field}" .',
+                    f'    rdfs:comment "Synonym for {clean_text(field.field)}" .',
                     ""
                 ]
             )
@@ -124,62 +177,83 @@ def generate_ttl(
     lines.append("# MEASURES")
     lines.append("")
 
+    generated_measures = set()
+
     for measure in measures:
 
         measure_name = clean_name(
             measure.name
         )
 
-        definition = clean_text(
-            measure.definition
+        if measure_name in generated_measures:
+            continue
+
+        generated_measures.add(
+            measure_name
         )
 
         lines.extend(
             [
                 f"mmcg:{measure_name}",
                 "    rdf:type owl:Class ;",
-                f'    rdfs:comment "{definition}" .',
+                f'    rdfs:comment "{clean_text(measure.definition)}" .',
                 ""
             ]
         )
 
     #
-    # Relationships
+    # Relationship Classes
+    #
+
+    relationship_classes = set()
+
+    for relationship in relationships:
+
+        relation_name = clean_name(
+            relationship.relationship
+        )
+
+        if relation_name in relationship_classes:
+            continue
+
+        relationship_classes.add(
+            relation_name
+        )
+
+        lines.extend(
+            [
+                f"mmcg:{relation_name}",
+                "    rdf:type owl:Class ;",
+                f'    rdfs:comment "{clean_text(relationship.description)}" .',
+                ""
+            ]
+        )
+
+    #
+    # Relationship Links
     #
 
     lines.append("# RELATIONSHIPS")
     lines.append("")
 
-    for rel in relationships:
+    for relationship in relationships:
 
         source = clean_name(
-            rel.source_entity
+            relationship.source_entity
         )
 
         relation = clean_name(
-            rel.relationship
+            relationship.relationship
         )
 
         target = clean_name(
-            rel.target_entity
+            relationship.target_entity
         )
 
-        lines.extend(
-            [
-                f"mmcg:{source} mmcg:{relation} mmcg:{target} .",
-                ""
-            ]
+        lines.append(
+            f"mmcg:{source} mmcg:{relation} mmcg:{target} ."
         )
 
-        if rel.description:
-
-            lines.extend(
-                [
-                    f"mmcg:{relation}",
-                    "    rdf:type owl:Class ;",
-                    f'    rdfs:comment "{clean_text(rel.description)}" .',
-                    ""
-                ]
-            )
-
-    return "\n".join(lines)
+    return "\n".join(
+        lines
+    )
