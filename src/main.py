@@ -10,25 +10,28 @@ from ontology.ttl_generator import (
 
 
 workbook_path = (
-
     input(
         "Workbook Path: "
     )
     .strip()
     .strip('"')
-
 )
 
-entities, measures, relationships = (
-
-    parse_workbook(
-        workbook_path
-    )
-
+(
+    entities,
+    fields,
+    measures,
+    relationships
+) = parse_workbook(
+    workbook_path
 )
 
 print(
     f"\nEntities: {len(entities)}"
+)
+
+print(
+    f"Fields: {len(fields)}"
 )
 
 print(
@@ -40,13 +43,10 @@ print(
 )
 
 ttl = generate_ttl(
-
     entities,
-
+    fields,
     measures,
-
     relationships
-
 )
 
 output_file = Path(
@@ -59,11 +59,8 @@ output_file.parent.mkdir(
 )
 
 output_file.write_text(
-
     ttl,
-
     encoding="utf-8"
-
 )
 
 print(

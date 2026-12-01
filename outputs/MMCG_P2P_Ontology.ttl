@@ -1,0 +1,3310 @@
+@prefix mmcg: <https://ontology.mmcg.co.uk/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+mmcg:Column
+    rdf:type owl:Class ;
+    rdfs:comment "Column:  
+A vertical data element representing a specific attribute or characteristic within a dataset or report." .
+
+mmcg:Date
+    rdf:type owl:Class ;
+    rdfs:comment "Date:  
+Calendar day representing when an event, activity, or transaction occurs within MMCG operations." .
+
+mmcg:Year_=_YEAR[Date]
+    rdf:type owl:Class ;
+    rdfs:comment "Year:  
+Calendar year extracted from a specific date used for time-based reporting and analysis." .
+
+mmcg:MonthNo_=_MONTH[Date]
+    rdf:type owl:Class ;
+    rdfs:comment "Month Number: Numeric value representing the calendar month (1 to 12) extracted from a specific date used for time-based analysis." .
+
+mmcg:Month_=_FORMAT[Date],_"MMMM"
+    rdf:type owl:Class ;
+    rdfs:comment "Month:  
+Full name of the calendar month extracted from a date, used for reporting and analysis periods." .
+
+mmcg:QuarterNo_=_INT[MonthNo]_+_2___3
+    rdf:type owl:Class ;
+    rdfs:comment "Quarter Number:
+Calculated period identifying the financial quarter based on the month number, grouping months into sets of three within a fiscal year." .
+
+mmcg:Quarter_=_"Qtr_"_&_[QuarterNo]
+    rdf:type owl:Class ;
+    rdfs:comment "Quarter:  
+Fiscal period denoted by “Qtr” followed by the calendar quarter number (e.g., Qtr 1, Qtr 2) representing three-month intervals in financial reporting." .
+
+mmcg:Day_=_DAY[Date]
+    rdf:type owl:Class ;
+    rdfs:comment "Day:  
+Calendar day number extracted from a specified date." .
+
+mmcg:Budget_CostCentre
+    rdf:type owl:Class ;
+    rdfs:comment "Business area responsible for managing expenditure and reporting." .
+
+mmcg:Bugdet_HomeName
+    rdf:type owl:Class ;
+    rdfs:comment "Budget Home Name:  
+Name of the care home associated with the approved planned expenditure for budget tracking." .
+
+mmcg:Budget_Entity
+    rdf:type owl:Class ;
+    rdfs:comment "Approved financial plan allocating expenditure authority to a specific MMCG business area or operational unit." .
+
+mmcg:Budget_Nominal_Name
+    rdf:type owl:Class ;
+    rdfs:comment "Nominal account name linked to the approved planned expenditure within a business area." .
+
+mmcg:Budget_Nominal_Name2
+    rdf:type owl:Class ;
+    rdfs:comment "Approved planned expenditure category name used for financial tracking within MMCG business areas." .
+
+mmcg:Budget_Nominal_Code
+    rdf:type owl:Class ;
+    rdfs:comment "Budget Nominal Code:  
+Accounting identifier used to classify budgeted expenditure within financial records." .
+
+mmcg:Budget_Period
+    rdf:type owl:Class ;
+    rdfs:comment "Defined timeframe for planned expenditure approval within a business area." .
+
+mmcg:Budget_Value
+    rdf:type owl:Class ;
+    rdfs:comment "Approved financial allocation for planned expenditure within a specified business area or project." .
+
+mmcg:Budget_Year
+    rdf:type owl:Class ;
+    rdfs:comment "Approved financial plan for expenditures within a specified calendar year." .
+
+mmcg:Budget_Month
+    rdf:type owl:Class ;
+    rdfs:comment "Budget Month:  
+The calendar month associated with the approved planned expenditure for a specific business area." .
+
+mmcg:Budget_Month_Name
+    rdf:type owl:Class ;
+    rdfs:comment "Name of the calendar month associated with the approved planned expenditure period." .
+
+mmcg:Budget_Quarter
+    rdf:type owl:Class ;
+    rdfs:comment "Planned approved expenditure allocated for a specific three-month financial period within a business area." .
+
+mmcg:Budget_Year_Start_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Start date marking the beginning of the financial year for approved planned expenditure." .
+
+mmcg:Budget_Year_End_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Approved financial period concluding the annual planned expenditure cycle for MMCG business areas." .
+
+mmcg:Budget_Mapping
+    rdf:type owl:Class ;
+    rdfs:comment "Used to associate records between business entities, source systems, reporting structures or semantic models." .
+
+mmcg:Budget_Value_NegativesOnly
+    rdf:type owl:Class ;
+    rdfs:comment "Negative budget amounts representing planned underspend or cost recoveries within a business area." .
+
+mmcg:IP_Locations_CostCentre
+    rdf:type owl:Class ;
+    rdfs:comment "Identifies an operational location such as a care home, floor, wing, room, department or service area." .
+
+mmcg:IP_Locations_Description
+    rdf:type owl:Class ;
+    rdfs:comment "Identifies an operational location such as a care home, floor, wing, room, department or service area." .
+
+mmcg:LOC_REF
+    rdf:type owl:Class ;
+    rdfs:comment "Location reference code used to uniquely identify operational locations including care homes, floors, wings, rooms, departments, or service areas within MMCG." .
+
+mmcg:IP_Site_ID
+    rdf:type owl:Class ;
+    rdfs:comment "IP_Site_ID:  
+Unique identifier representing a specific operational location within MMCG for internal processing or system reference." .
+
+mmcg:SITE_REF
+    rdf:type owl:Class ;
+    rdfs:comment "SITE_REF:  
+Unique identifier referencing an operational location within MMCG, such as care home, floor, wing, or department for tracking and reporting purposes." .
+
+mmcg:RES_REF
+    rdf:type owl:Class ;
+    rdfs:comment "RES_REF:  
+Unique identifier assigned to each resident within MMCG care services for tracking and reference purposes." .
+
+mmcg:MOVE_REF
+    rdf:type owl:Class ;
+    rdfs:comment "MOVE_REF:  
+Unique identifier assigned to track and reference resident transfers or relocations within or between care homes." .
+
+mmcg:ROOM_REF
+    rdf:type owl:Class ;
+    rdfs:comment "Reference code uniquely identifying a specific room within an MMCG location hierarchy." .
+
+mmcg:IP_Occupancy_Date
+    rdf:type owl:Class ;
+    rdfs:comment "IP Occupancy Date:  
+Date a resident is admitted and begins occupying a bed within an MMCG care home." .
+
+mmcg:IP_ADD_DIS_Admission_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Date when a resident is admitted to a care home or NHS inpatient setting within MMCG pathways." .
+
+mmcg:IP_ADD_DIS_Discharge_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Discharge date documenting when a resident is formally released from an inpatient or hospital stay within the care episode." .
+
+mmcg:IP_ADD_DIS_Admission_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Admission Type:  
+Classification of resident entry based on care needs and circumstances at the time of admission." .
+
+mmcg:IP_ADD_DIS_Discharge_Reason
+    rdf:type owl:Class ;
+    rdfs:comment "Discharge reason indicating the outcome or status for a resident leaving an inpatient or care service." .
+
+mmcg:IP_ADD_DIS_Cause_Of_Death
+    rdf:type owl:Class ;
+    rdfs:comment "Cause of death recorded for a resident during inpatient discharge in an MMCG care home." .
+
+mmcg:IP_ADD_DIS_Discharge_Destination
+    rdf:type owl:Class ;
+    rdfs:comment "Discharge location indicating where a resident is transferred or discharged following care within an MMCG facility." .
+
+mmcg:IP_ADD_DIS_Care_Category
+    rdf:type owl:Class ;
+    rdfs:comment "Care category classification assigned to a resident’s individual care plan or service record within MMCG." .
+
+mmcg:IP_ADD_DIS_Resident_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Resident Type Classification representing specific care needs or categories for individuals receiving services within MMCG care homes." .
+
+mmcg:IP_Resident_LastAdmission_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Date when a resident most recently began an admission period within an MMCG care home." .
+
+mmcg:IP_Resident_LastDischarge_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Date when a resident was last discharged from an MMCG care home." .
+
+mmcg:IP_Resident_Original_Admission_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Original admission date of a resident marking their first entry into an MMCG care home." .
+
+mmcg:IP_Occupancy_Counter
+    rdf:type owl:Class ;
+    rdfs:comment "IP Occupancy Counter:  
+Total count of residents occupying in-patient care beds within an MMCG care home during a specified period." .
+
+mmcg:IP_Occupancy_In_Home
+    rdf:type owl:Class ;
+    rdfs:comment "IP Occupancy In Home:  
+Number of inpatient residents receiving care within an MMCG care home during a specified period." .
+
+mmcg:IP_Occupancy_WeekStart_Tuesday
+    rdf:type owl:Class ;
+    rdfs:comment "Week commencing Tuesday representing inpatient bed occupancy measurement start date." .
+
+mmcg:IP_Occupancy_WeekStart_Thursday
+    rdf:type owl:Class ;
+    rdfs:comment "Week commencing Thursday used as the starting point for inpatient occupancy reporting periods." .
+
+mmcg:IP_Occupancy_MonthEnding
+    rdf:type owl:Class ;
+    rdfs:comment "IP Occupancy Month Ending:  
+Monthly count of residents occupying in-patient beds within care homes as of the last day of the reporting month." .
+
+mmcg:IP_Occupancy_WeekNo_Thursday
+    rdf:type owl:Class ;
+    rdfs:comment "Week number assigned to the Thursday date within the inpatient occupancy reporting period." .
+
+mmcg:IP_Occupancy_Length_Of_Stay_Days
+    rdf:type owl:Class ;
+    rdfs:comment "Length of time, measured in days, a resident occupies a care home bed during an individual placement episode." .
+
+mmcg:IP_Occcupancy_Length_Of_Stay_Weeks
+    rdf:type owl:Class ;
+    rdfs:comment "Length of time a resident has continuously occupied a care home, measured in weeks." .
+
+mmcg:IP_Occupancy_Length_Of_Stay_Months
+    rdf:type owl:Class ;
+    rdfs:comment "Length of time a resident remains continuously admitted in an inpatient care setting, measured in months." .
+
+mmcg:IP_Occupancy_Absent_Being_Billed
+    rdf:type owl:Class ;
+    rdfs:comment "Occupied resident absence period for which billing is applied within MMCG care services." .
+
+mmcg:RES_REF_Index
+    rdf:type owl:Class ;
+    rdfs:comment "Resident Reference Index:  
+Unique identifier linking resident information across MMCG systems for consistent resident care and record management." .
+
+mmcg:IP_Occupancy_Charge_Unique
+    rdf:type owl:Class ;
+    rdfs:comment "Unique identifier for each individual occupancy charge applied to a resident within MMCG care services." .
+
+mmcg:IP_Occupancy_Monthly_Charge_Unique
+    rdf:type owl:Class ;
+    rdfs:comment "Monthly charge applied for unique individual residents occupying care within MMCG services." .
+
+mmcg:IP_Occupancy_MOnthStart
+    rdf:type owl:Class ;
+    rdfs:comment "Occupancy status of residents at the beginning of each month within a care home or operational location." .
+
+mmcg:IP_ADD_DIS_SameDay_Adm_DisOrDeath_Flag
+    rdf:type owl:Class ;
+    rdfs:comment "Flag indicating if a resident had a same-day admission, discharge, or death event during inpatient care." .
+
+mmcg:IP_Occupancy_Counter_Counter
+    rdf:type owl:Class ;
+    rdfs:comment "Resident occupancy count tracking the number of individuals currently residing within a specified care home or operational location." .
+
+mmcg:IP_Transactions_Account_Number
+    rdf:type owl:Class ;
+    rdfs:comment "IP Transactions Account Number:
+Unique identifier for financial accounts related to interprofessional transactions within MMCG finance operations." .
+
+mmcg:IP_Transactions_Analysis_Value1
+    rdf:type owl:Class ;
+    rdfs:comment "Analysis value representing key performance metrics for internal procurement transactions within MMCG." .
+
+mmcg:IP_Transactions_Balance
+    rdf:type owl:Class ;
+    rdfs:comment "IP Transactions Balance:  
+Consolidated financial status of individual provider transactions within procurement and payment processes." .
+
+mmcg:IP_Transactions_Created_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Date when an individual procurement transaction was initiated within MMCG systems." .
+
+mmcg:IP_Transactions_Invoice_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:IP_Transactions_Inovice_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Invoice Date:  
+Date when a supplier invoice was issued for goods or services provided to MMCG." .
+
+mmcg:POHI_REF
+    rdf:type owl:Class ;
+    rdfs:comment "POHI_REF:  
+Reference identifier linking purchase order history to related procurement transactions or records." .
+
+mmcg:POST_REF
+    rdf:type owl:Class ;
+    rdfs:comment "Purchase order reference number uniquely identifying an authorised procurement request within MMCG systems." .
+
+mmcg:IP_Transactions_Value
+    rdf:type owl:Class ;
+    rdfs:comment "IP_Transactions_Value:  
+Monetary total of individual procurement transactions processed within internal purchase activities." .
+
+mmcg:IP_Transactions_Reference1
+    rdf:type owl:Class ;
+    rdfs:comment "Used to associate records between business entities, source systems, reporting structures or semantic models." .
+
+mmcg:IP_RecepitPosting_Mapping
+    rdf:type owl:Class ;
+    rdfs:comment "Used to associate records between business entities, source systems, reporting structures or semantic models." .
+
+mmcg:Allocation_Account_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Identifies an operational location such as a care home, floor, wing, room, department or service area." .
+
+mmcg:Allocation__REF1
+    rdf:type owl:Class ;
+    rdfs:comment "Identifies an operational location such as a care home, floor, wing, room, department or service area." .
+
+mmcg:Allocation_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Identifies an operational location such as a care home, floor, wing, room, department or service area." .
+
+mmcg:Allocation_Value
+    rdf:type owl:Class ;
+    rdfs:comment "Identifies an operational location such as a care home, floor, wing, room, department or service area." .
+
+mmcg:Allocation_Ref
+    rdf:type owl:Class ;
+    rdfs:comment "Identifies an operational location such as a care home, floor, wing, room, department or service area." .
+
+mmcg:Allocatoin_DET_REF
+    rdf:type owl:Class ;
+    rdfs:comment "Allocation_DET_REF:  
+Reference linking detailed allocation records to related business transactions or entities for tracking resource distribution within MMCG operations." .
+
+mmcg:Allocation_CreditDate
+    rdf:type owl:Class ;
+    rdfs:comment "Identifies an operational location such as a care home, floor, wing, room, department or service area." .
+
+mmcg:Allocation_IFDATET
+    rdf:type owl:Class ;
+    rdfs:comment "Identifies an operational location such as a care home, floor, wing, room, department or service area." .
+
+mmcg:Allocation_PAYDAY
+    rdf:type owl:Class ;
+    rdfs:comment "Identifies an operational location such as a care home, floor, wing, room, department or service area." .
+
+mmcg:Allocation_PAYIND
+    rdf:type owl:Class ;
+    rdfs:comment "Identifies an operational location such as a care home, floor, wing, room, department or service area." .
+
+mmcg:Allocation_POSTREF
+    rdf:type owl:Class ;
+    rdfs:comment "Identifies an operational location such as a care home, floor, wing, room, department or service area." .
+
+mmcg:Allocation_TYPE
+    rdf:type owl:Class ;
+    rdfs:comment "Identifies an operational location such as a care home, floor, wing, room, department or service area." .
+
+mmcg:IP_ReceiptAllocated?
+    rdf:type owl:Class ;
+    rdfs:comment "IP_ReceiptAllocated:  
+Indicates allocation status of received goods or services against a purchase order within the procurement process." .
+
+mmcg:IP_Receipt_Balance
+    rdf:type owl:Class ;
+    rdfs:comment "IP Receipt Balance:  
+Outstanding quantity or value of goods received against purchase orders, reflecting unfulfilled or pending supplier deliveries within procurement." .
+
+mmcg:IP_Allocated_Value
+    rdf:type owl:Class ;
+    rdfs:comment "Allocated financial value assigned to an intellectual property asset within MMCG for tracking and budgeting purposes." .
+
+mmcg:IP_Resident_Code
+    rdf:type owl:Class ;
+    rdfs:comment "Unique identifier assigned to each individual receiving care services within an MMCG care home." .
+
+mmcg:USERDEF
+    rdf:type owl:Class ;
+    rdfs:comment "USERDEF:  
+A user-defined attribute or classification set by MMCG to capture additional business-specific information not covered by standard terms." .
+
+mmcg:CONTACT_REF
+    rdf:type owl:Class ;
+    rdfs:comment "CONTACT_REF  
+Unique identifier referencing an individual or organisation contact within MMCG systems for communication and relationship management purposes." .
+
+mmcg:IP_Resident_Enq_Ref
+    rdf:type owl:Class ;
+    rdfs:comment "Resident Enquiry Reference:
+Unique identifier assigned to track resident-related enquiries within MMCG care services." .
+
+mmcg:IP_Resident_DateOfBirth
+    rdf:type owl:Class ;
+    rdfs:comment "Resident’s date of birth used for identification and care planning within MMCG services." .
+
+mmcg:IP_Resident_NHSNumber
+    rdf:type owl:Class ;
+    rdfs:comment "Unique NHS identifier assigned to a resident receiving care within MMCG services." .
+
+mmcg:IP_Resident_NINumber
+    rdf:type owl:Class ;
+    rdfs:comment "National Insurance Number assigned to a resident receiving care services within MMCG." .
+
+mmcg:IP_Resident_OccupancyIgnore
+    rdf:type owl:Class ;
+    rdfs:comment "IP_Resident_OccupancyIgnore:  
+Indicator to exclude a resident's occupancy from inpatient capacity and occupancy calculations." .
+
+mmcg:IP_Resident_Notes
+    rdf:type owl:Class ;
+    rdfs:comment "Resident Notes:
+Documented observations and care details recorded for an individual receiving services within an MMCG care home." .
+
+mmcg:IP_Resident_Gender
+    rdf:type owl:Class ;
+    rdfs:comment "Resident Gender:  
+Classification of a resident’s gender identity used for demographic and care planning purposes within MMCG." .
+
+mmcg:IP_Resident_Address1
+    rdf:type owl:Class ;
+    rdfs:comment "Primary street address line for a resident’s place of residence within MMCG care settings." .
+
+mmcg:IP_Resident_Address2
+    rdf:type owl:Class ;
+    rdfs:comment "Secondary address information for a resident, typically used for additional location details or extended address lines." .
+
+mmcg:IP_Resident_Address3
+    rdf:type owl:Class ;
+    rdfs:comment "Additional address information for a resident, such as apartment number, building name, or other specific location details within the primary address." .
+
+mmcg:IP_Resident_Address4
+    rdf:type owl:Class ;
+    rdfs:comment "Additional address detail for a resident, such as building name, apartment number, or other location-specific information." .
+
+mmcg:IP_Resident_Email
+    rdf:type owl:Class ;
+    rdfs:comment "Resident email address used for communication and correspondence within MMCG care services." .
+
+mmcg:IP_Resident_Forenames
+    rdf:type owl:Class ;
+    rdfs:comment "Resident Forenames:
+Given names of an individual receiving care services within an MMCG care home." .
+
+mmcg:IP_Resident_Comment
+    rdf:type owl:Class ;
+    rdfs:comment "Resident Comment:
+Recorded observations or notes regarding a resident’s care, behaviour, or wellbeing within an MMCG care home." .
+
+mmcg:IP_Resident_PayDays
+    rdf:type owl:Class ;
+    rdfs:comment "Pay days allocated to a resident for invoicing and funding reconciliation within MMCG care services." .
+
+mmcg:IP_Resident_PayMonth
+    rdf:type owl:Class ;
+    rdfs:comment "Pay month associated with a resident’s income or payment activities within MMCG systems." .
+
+mmcg:IP_Resident_PostCode
+    rdf:type owl:Class ;
+    rdfs:comment "Resident postcode associated with the individual's primary residence within the care home or related service location." .
+
+mmcg:IP_Resident_Surname
+    rdf:type owl:Class ;
+    rdfs:comment "Resident Surname:  
+Family name of the individual receiving care services within an MMCG care home." .
+
+mmcg:IP_Resident_Telephone1
+    rdf:type owl:Class ;
+    rdfs:comment "Primary telephone contact number for an individual receiving care services within an MMCG care home." .
+
+mmcg:IP_Resident_Telephone2
+    rdf:type owl:Class ;
+    rdfs:comment "Alternate telephone number used to contact a resident within an MMCG care home." .
+
+mmcg:IP_Resident_Title
+    rdf:type owl:Class ;
+    rdfs:comment "Resident Title:
+Honorific or professional designation used to address or identify a resident within MMCG care services." .
+
+mmcg:IP_Resident_Admission_Analysis
+    rdf:type owl:Class ;
+    rdfs:comment "Resident Admission Analysis:
+Evaluation of patterns and trends related to the admission of residents into MMCG care homes." .
+
+mmcg:IP_Resident_Admission_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Resident Admission Type:  
+Classification of the resident’s entry category into an MMCG care home, defining the nature or reason for admission." .
+
+mmcg:'IP_Resident_Care_Category'
+    rdf:type owl:Class ;
+    rdfs:comment "IP_Resident_Care Category:  
+Classification of resident care services for inpatient or intensive support within MMCG care operations." .
+
+mmcg:IP_Resident_Disability
+    rdf:type owl:Class ;
+    rdfs:comment "Resident Disability:  
+Documented physical, sensory, intellectual, or mental health impairments affecting a resident’s care needs within an MMCG care home." .
+
+mmcg:IP_Resident_Religion
+    rdf:type owl:Class ;
+    rdfs:comment "Resident Religion:
+Denotes the faith or spiritual belief of a resident receiving care within an MMCG facility." .
+
+mmcg:IP_Resident_Status
+    rdf:type owl:Class ;
+    rdfs:comment "Resident Status:  
+Current care status or condition of an individual receiving services within an MMCG care home." .
+
+mmcg:IP_Resident_Source
+    rdf:type owl:Class ;
+    rdfs:comment "Resident data originating from the integrated patient management system used for care delivery and resident information within MMCG." .
+
+mmcg:IP_Resident_Age_Years
+    rdf:type owl:Class ;
+    rdfs:comment "Resident age expressed in completed years at the time of record capture within the MMCG care setting." .
+
+mmcg:IP_Resident_AdmissionAnalysis_Funding
+    rdf:type owl:Class ;
+    rdfs:comment "Funding source or arrangement supporting a resident’s care during admission." .
+
+mmcg:IP_Resident_AdmissionAnalysis_Funding_Group
+    rdf:type owl:Class ;
+    rdfs:comment "Funding Group:  
+Categorisation of resident funding sources used for admission and care cost allocation." .
+
+mmcg:IP_ResidentAdmissionAnalysis_Funding_Group2
+    rdf:type owl:Class ;
+    rdfs:comment "Funding Group 2:  
+Classification of resident funding sources used for admission analysis and financial grouping within resident care management." .
+
+mmcg:IP_ResidentAdmissionAnalysis_Funding_Group3
+    rdf:type owl:Class ;
+    rdfs:comment "Funding Group 3:  
+Classification of resident funding source used for analysing admission patterns and financial categorisation within resident care services." .
+
+mmcg:IP_Resident_MostRecentDuration_Days
+    rdf:type owl:Class ;
+    rdfs:comment "Most recent continuous period, measured in days, during which a resident received inpatient care within an MMCG facility." .
+
+mmcg:IP_Resident_MostRecentDuration_Years
+    rdf:type owl:Class ;
+    rdfs:comment "Most recent continuous period a resident has received care, measured in years within an MMCG care home." .
+
+mmcg:IP_Room_No_Beds
+    rdf:type owl:Class ;
+    rdfs:comment "Room within an internal property specifying the number of resident beds available." .
+
+mmcg:IP_Room_Room_Code
+    rdf:type owl:Class ;
+    rdfs:comment "Unique identifier assigned to individual rooms within care home locations for resident accommodation and operational purposes." .
+
+mmcg:IP_Room_Description
+    rdf:type owl:Class ;
+    rdfs:comment "Room designation and characteristics within a care home or service area." .
+
+mmcg:IP_Room_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Room type classification within a care home specifying purpose, such as resident accommodation, clinical use, or support services." .
+
+mmcg:IP_Room_UserDescription1
+    rdf:type owl:Class ;
+    rdfs:comment "User-provided descriptive details specifying characteristics or usage of an individual inpatient room within an MMCG care facility." .
+
+mmcg:IP_Room_Usgae
+    rdf:type owl:Class ;
+    rdfs:comment "IP Room Usage:  
+Tracking and recording of individual or shared room occupancy for residents within MMCG care home locations." .
+
+mmcg:IP_Room_Category
+    rdf:type owl:Class ;
+    rdfs:comment "Room category classification within a care home, indicating the type or level of accommodation for residents." .
+
+mmcg:IP_Site_ReciptCode
+    rdf:type owl:Class ;
+    rdfs:comment "Receipt code assigned to confirm delivery of goods or services at a specific operational location within MMCG." .
+
+mmcg:IP_Site_Name
+    rdf:type owl:Class ;
+    rdfs:comment "Name of the operational site where healthcare or care services are delivered within MMCG." .
+
+mmcg:IP_Site_SortCode
+    rdf:type owl:Class ;
+    rdfs:comment "IP Site Sort Code:  
+Bank sort code assigned to the payment location for processing electronic transactions." .
+
+mmcg:IP_Site_Account_Name
+    rdf:type owl:Class ;
+    rdfs:comment "Mapping reference linking internal site accounts to corresponding external or system identifiers for financial and operational reconciliation." .
+
+mmcg:IP_Site_Address1
+    rdf:type owl:Class ;
+    rdfs:comment "Primary street address line for an MMCG care home or operational location." .
+
+mmcg:IP_Site_Address2
+    rdf:type owl:Class ;
+    rdfs:comment "Secondary address line providing additional location details for an IP site within MMCG operations." .
+
+mmcg:IP_Site_Address3
+    rdf:type owl:Class ;
+    rdfs:comment "Additional address information specifying the third line of the site location for resident care or operational purposes." .
+
+mmcg:IP_Site_Address4
+    rdf:type owl:Class ;
+    rdfs:comment "Additional address detail specifying the fourth line of the IP site location within MMCG operations." .
+
+mmcg:IP_Site_PostCode
+    rdf:type owl:Class ;
+    rdfs:comment "IP_Site_PostCode:  
+Postal code representing the geographic area of an MMCG operational location such as a care home or service site." .
+
+mmcg:IP_Site_Full_Address
+    rdf:type owl:Class ;
+    rdfs:comment "Full postal address detailing the physical location of an MMCG care home or operational site." .
+
+mmcg:Date_Last_Refreshed
+    rdf:type owl:Class ;
+    rdfs:comment "Date_Last_Refreshed:
+Most recent date when data or records were updated to ensure current information availability." .
+
+mmcg:'BST_Flag'
+    rdf:type owl:Class ;
+    rdfs:comment "BST Flag: Indicator denoting whether the date and time observes British Summer Time within MMCG operational systems." .
+
+mmcg:'Time_Offset'
+    rdf:type owl:Class ;
+    rdfs:comment "Time Offset:  
+Difference in hours or minutes applied to align timestamps with MMCG local operational time zones." .
+
+mmcg:Date_Last_Refreshed_2
+    rdf:type owl:Class ;
+    rdfs:comment "Date_Last_Refreshed_2:  
+Timestamp indicating the most recent update of data regarding procurement, finance, or operational records." .
+
+mmcg:Year
+    rdf:type owl:Class ;
+    rdfs:comment "Year:
+A 12-month period used for financial planning, reporting, and analysis within MMCG operations." .
+
+mmcg:MonthNo
+    rdf:type owl:Class ;
+    rdfs:comment "MonthNo: Numeric representation of the calendar month used for reporting and analysis purposes." .
+
+mmcg:Month
+    rdf:type owl:Class ;
+    rdfs:comment "Month:  
+A calendar period used for financial reporting, budgeting, and operational planning within MMCG." .
+
+mmcg:QuarterNo
+    rdf:type owl:Class ;
+    rdfs:comment "QuarterNo:  
+Numeric representation of the financial quarter within a calendar year, used for reporting and budgeting periods." .
+
+mmcg:Quarter
+    rdf:type owl:Class ;
+    rdfs:comment "Quarter:  
+A three-month financial period used for budgeting, reporting, and performance analysis within MMCG business operations." .
+
+mmcg:Day
+    rdf:type owl:Class ;
+    rdfs:comment "Day:  
+A 24-hour calendar period used for scheduling, reporting, and operational activities within MMCG care homes and services." .
+
+mmcg:Id
+    rdf:type owl:Class ;
+    rdfs:comment "Unique identifier assigned to distinguish a specific record or entity within MMCG systems." .
+
+mmcg:CC
+    rdf:type owl:Class ;
+    rdfs:comment "Cost Centre:  
+Business area responsible for managing and authorising expenditure within MMCG." .
+
+mmcg:Master_Home
+    rdf:type owl:Class ;
+    rdfs:comment "Master Home:  
+Primary reference for MMCG care homes used to identify and manage all associated operational and reporting activities within the organisation." .
+
+mmcg:OD
+    rdf:type owl:Class ;
+    rdfs:comment "OD:  
+Organisational Development activities focused on improving workforce capabilities, culture, and performance within MMCG." .
+
+mmcg:RD
+    rdf:type owl:Class ;
+    rdfs:comment "RD:  
+Reference data identifying resident details within MMCG care services for accurate management and reporting." .
+
+mmcg:People_Planner
+    rdf:type owl:Class ;
+    rdfs:comment "People Planner:
+Resource management tool for scheduling and coordinating workforce availability across care homes and departments." .
+
+mmcg:HUB
+    rdf:type owl:Class ;
+    rdfs:comment "HUB:  
+Central coordination point facilitating procurement, distribution, and communication across MMCG care homes and services." .
+
+mmcg:IP
+    rdf:type owl:Class ;
+    rdfs:comment "IP:  
+An individual's unique internet protocol address used for network identification and communication within MMCG digital systems." .
+
+mmcg:QMS
+    rdf:type owl:Class ;
+    rdfs:comment "QMS:  
+Structured framework of policies and procedures ensuring consistent quality and compliance across healthcare and care home operations." .
+
+mmcg:IT
+    rdf:type owl:Class ;
+    rdfs:comment "IT:  
+Services and systems supporting technology infrastructure, applications, and digital operations within MMCG." .
+
+mmcg:Active
+    rdf:type owl:Class ;
+    rdfs:comment "Active:
+Status indicating a current, valid, and ongoing operational state within MMCG business processes." .
+
+mmcg:Sage
+    rdf:type owl:Class ;
+    rdfs:comment "Sage:  
+Financial management software used for accounting, payroll, and procurement processes within MMCG." .
+
+mmcg:NewDevelopment
+    rdf:type owl:Class ;
+    rdfs:comment "New Development:  
+A recently constructed or significantly upgraded MMCG care home facility intended to expand service capacity or enhance resident care." .
+
+mmcg:AgencyHome
+    rdf:type owl:Class ;
+    rdfs:comment "AgencyHome:  
+Care home facility where external agency staff are assigned to provide temporary resident care services." .
+
+mmcg:Landord
+    rdf:type owl:Class ;
+    rdfs:comment "Landlord:  
+An entity owning property leased or rented to MMCG for care home operations or related services." .
+
+mmcg:Country
+    rdf:type owl:Class ;
+    rdfs:comment "Country:  
+Sovereign state where an MMCG location or supplier is situated or registered." .
+
+mmcg:Modified
+    rdf:type owl:Class ;
+    rdfs:comment "Modified:
+An updated record reflecting approved changes from original information." .
+
+mmcg:Created
+    rdf:type owl:Class ;
+    rdfs:comment "Created:
+Status indicating a newly added record or entity within MMCG systems, pending further processing or approval." .
+
+mmcg:HUB_Home_ID
+    rdf:type owl:Class ;
+    rdfs:comment "Unique identifier representing a specific care home within the MMCG operational network." .
+
+mmcg:HUB_Home
+    rdf:type owl:Class ;
+    rdfs:comment "HUB_Home:  
+Primary MMCG care home location associated with resident, staff, or operational activity." .
+
+mmcg:PP_Home_ID
+    rdf:type owl:Class ;
+    rdfs:comment "Unique identifier for an MMCG care home location within procurement and property records." .
+
+mmcg:PP_Home
+    rdf:type owl:Class ;
+    rdfs:comment "Home Location within MMCG where resident care services are delivered or administrative functions are performed." .
+
+mmcg:Active_Backend
+    rdf:type owl:Class ;
+    rdfs:comment "Active_Backend:
+Current operational system supporting MMCG business processes and data transactions." .
+
+mmcg:NewDevelopment_Backend
+    rdf:type owl:Class ;
+    rdfs:comment "NewDevelopment_Backend:
+Internal code name for backend systems supporting new MMCG healthcare service developments." .
+
+mmcg:AgencyHome_Backend
+    rdf:type owl:Class ;
+    rdfs:comment "AgencyHome_Backend:  
+System component managing agency staffing data integration and operations within care home workforce management." .
+
+mmcg:NewDevelopment_Frontend_Text
+    rdf:type owl:Class ;
+    rdfs:comment "NewDevelopment_Frontend_Text:  
+Text content displayed in the user interface of the new MMCG application front-end." .
+
+mmcg:LeadPeopleBusinessPartner
+    rdf:type owl:Class ;
+    rdfs:comment "Lead People Business Partner:  
+Senior HR representative collaborating with business units to align workforce strategies and support organisational objectives within MMCG." .
+
+mmcg:PeopleBusinessPartner
+    rdf:type owl:Class ;
+    rdfs:comment "People Business Partner:  
+HR specialist collaborating with business areas to align workforce strategies with organisational objectives and operational needs." .
+
+mmcg:PCS
+    rdf:type owl:Class ;
+    rdfs:comment "PCS:
+Procurement Contract System managing supplier agreements and contract compliance within MMCG." .
+
+mmcg:3CX
+    rdf:type owl:Class ;
+    rdfs:comment "3CX:  
+A software-based private branch exchange (PBX) used for MMCG telephony and unified communications within care homes and offices." .
+
+mmcg:FocusHome
+    rdf:type owl:Class ;
+    rdfs:comment "FocusHome:  
+Specialised care unit within an MMCG facility dedicated to focused therapeutic and support services for residents with complex needs." .
+
+mmcg:Active_And_Overlay
+    rdf:type owl:Class ;
+    rdfs:comment "Active and Overlay:  
+Current operational records combined with supplementary reference data for enhanced decision-making and reporting within MMCG business processes." .
+
+mmcg:CommercialBusinessPartner
+    rdf:type owl:Class ;
+    rdfs:comment "Commercial Business Partner:  
+A third-party organisation engaged in commercial relationships, including suppliers and service providers, supporting MMCG’s operational and procurement activities." .
+
+mmcg:Home_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Classification of care homes based on service offerings, resident needs, or accommodation features within MMCG operations." .
+
+mmcg:Home
+    rdf:type owl:Class ;
+    rdfs:comment "Home:  
+An MMCG care facility providing residential and care services to individuals." .
+
+mmcg:FinanceSupoorter
+    rdf:type owl:Class ;
+    rdfs:comment "Finance Supporter:  
+An individual or team providing financial assistance and guidance within MMCG to support budgeting, accounting, and expenditure management activities." .
+
+mmcg:BusinessPartner
+    rdf:type owl:Class ;
+    rdfs:comment "BusinessPartner:  
+An external or internal organisation engaged with MMCG for goods, services, or collaboration across business areas." .
+
+mmcg:ID
+    rdf:type owl:Class ;
+    rdfs:comment "Unique identifier assigned to records for accurate tracking and referencing across MMCG systems." .
+
+mmcg:Admin_Email
+    rdf:type owl:Class ;
+    rdfs:comment "Admin Email:  
+Authorised email address used for administrative communications and notifications within MMCG systems." .
+
+mmcg:Home_Manager_Email
+    rdf:type owl:Class ;
+    rdfs:comment "Email address of the individual managing the day-to-day operations of an MMCG care home." .
+
+mmcg:Deputy_Manager_Email
+    rdf:type owl:Class ;
+    rdfs:comment "Official email address of the appointed deputy manager overseeing care home operations." .
+
+mmcg:RD_Email
+    rdf:type owl:Class ;
+    rdfs:comment "Resident email address used for communication and identification within MMCG care services." .
+
+mmcg:OD_Email
+    rdf:type owl:Class ;
+    rdfs:comment "OD_Email:  
+Official email address used for organisational communications within MMCG operations." .
+
+mmcg:CRM
+    rdf:type owl:Class ;
+    rdfs:comment "CRM:  
+System used to manage relationships and interactions with residents, suppliers, and stakeholders to enhance service delivery and communication." .
+
+mmcg:HospitalityServiceManager
+    rdf:type owl:Class ;
+    rdfs:comment "Hospitality Service Manager:  
+Individual responsible for overseeing non-clinical services enhancing resident comfort and satisfaction within MMCG care homes." .
+
+mmcg:Receptionist
+    rdf:type owl:Class ;
+    rdfs:comment "Receptionist:  
+Staff member managing front desk operations, visitor coordination, and communication within an MMCG care home or facility." .
+
+mmcg:IsPreviousWeek
+    rdf:type owl:Class ;
+    rdfs:comment "IsPreviousWeek:  
+Indicator identifying whether a date falls within the week immediately preceding the current operational week." .
+
+mmcg:IsLastLastWeek
+    rdf:type owl:Class ;
+    rdfs:comment "IsLastLastWeek:  
+Indicator identifying records corresponding to the week prior to the most recent completed week." .
+
+mmcg:Quarter_Num
+    rdf:type owl:Class ;
+    rdfs:comment "Quarter_Num: Numeric representation of the fiscal quarter within a financial year, ranging from 1 (Q1) to 4 (Q4)." .
+
+mmcg:Quarter_Year
+    rdf:type owl:Class ;
+    rdfs:comment "Quarter_Year:  
+Designation combining calendar quarter and year to identify financial reporting periods." .
+
+mmcg:Quarter_Year_Order
+    rdf:type owl:Class ;
+    rdfs:comment "Quarter_Year_Order:  
+Sequential indicator used to organise periods by fiscal quarter and year for reporting and analysis." .
+
+mmcg:Month_Num
+    rdf:type owl:Class ;
+    rdfs:comment "Month_Num:  
+Numeric representation of a calendar month, from 1 (January) to 12 (December), used for time-based reporting and analysis." .
+
+mmcg:Month_Name
+    rdf:type owl:Class ;
+    rdfs:comment "Month Name:  
+Full name of the calendar month used for reporting and scheduling within MMCG operations." .
+
+mmcg:Month_Name_Short
+    rdf:type owl:Class ;
+    rdfs:comment "Abbreviated month name used for reporting and analysis, representing each calendar month in three-letter format." .
+
+mmcg:Month_Year
+    rdf:type owl:Class ;
+    rdfs:comment "Month_Year:  
+Calendar representation combining month and year to identify specific reporting or operational periods within MMCG." .
+
+mmcg:Month_Year_Order
+    rdf:type owl:Class ;
+    rdfs:comment "Month_Year_Order:
+Reporting period indicating the month and year when a purchase order was issued." .
+
+mmcg:Week_Num
+    rdf:type owl:Class ;
+    rdfs:comment "Week Number:  
+Numeric identifier representing the calendar week within a year, used for period-based reporting and operational tracking." .
+
+mmcg:Week_Year
+    rdf:type owl:Class ;
+    rdfs:comment "Week_Year:
+Calendar year combined with week number to identify specific weekly periods for operational and reporting purposes." .
+
+mmcg:Week_Year_Order
+    rdf:type owl:Class ;
+    rdfs:comment "Week_Year_Order:  
+Sequential identifier representing the combination of calendar week and year for chronological ordering of business activities or events." .
+
+mmcg:Week_Ending
+    rdf:type owl:Class ;
+    rdfs:comment "Week Ending:  
+Date marking the end of a reporting week for financial or operational activity within MMCG." .
+
+mmcg:Month_Day_Num
+    rdf:type owl:Class ;
+    rdfs:comment "Numeric representation indicating the day within a specific month for scheduling or reporting purposes." .
+
+mmcg:Date_Int
+    rdf:type owl:Class ;
+    rdfs:comment "Date_Int:  
+Numeric representation of a date used for system processing and chronological ordering within MMCG operations." .
+
+mmcg:Day_Num_Week
+    rdf:type owl:Class ;
+    rdfs:comment "Day_Num_Week:  
+Numerical representation of the day within a week, typically ranging from 1 (Monday) to 7 (Sunday), used for scheduling and operational tracking." .
+
+mmcg:Day_Name
+    rdf:type owl:Class ;
+    rdfs:comment "Day Name:  
+The full name of the calendar day, such as Monday or Tuesday, used for scheduling and reporting purposes." .
+
+mmcg:Weekend
+    rdf:type owl:Class ;
+    rdfs:comment "Weekend:  
+Non-working days typically comprising Saturday and Sunday, affecting staffing, scheduling, and operational activities within MMCG care homes and services." .
+
+mmcg:Day_Name_Short
+    rdf:type owl:Class ;
+    rdfs:comment "Abbreviated name representing the day of the week, used for scheduling and reporting within MMCG operations." .
+
+mmcg:Index
+    rdf:type owl:Class ;
+    rdfs:comment "Index:  
+An organised reference list of key business terms and definitions used within MMCG." .
+
+mmcg:Day_of_Year
+    rdf:type owl:Class ;
+    rdfs:comment "Numeric value representing the calendar day within a year, ranging from 1 to 365 (or 366 in a leap year)." .
+
+mmcg:Current_Day?
+    rdf:type owl:Class ;
+    rdfs:comment "Current Day:  
+The specific calendar date representing today within MMCG’s operational or reporting context." .
+
+mmcg:Current_Week?
+    rdf:type owl:Class ;
+    rdfs:comment "Current Week:  
+The ongoing calendar week used for reporting and operational reference within MMCG." .
+
+mmcg:Current_Month?
+    rdf:type owl:Class ;
+    rdfs:comment "Current Month:
+The active calendar month in which business activities and transactions are recorded or reported." .
+
+mmcg:Current_Quarter?
+    rdf:type owl:Class ;
+    rdfs:comment "Current Quarter:  
+The three-month financial period aligned with MMCG’s fiscal calendar representing ongoing business activities." .
+
+mmcg:Current_Year?
+    rdf:type owl:Class ;
+    rdfs:comment "Current Year:  
+The calendar year during which business operations or reporting activities occur." .
+
+mmcg:Completed_Days
+    rdf:type owl:Class ;
+    rdfs:comment "Completed Days:  
+Total number of days a resident has received care services within an MMCG care home." .
+
+mmcg:Completed_Weeks
+    rdf:type owl:Class ;
+    rdfs:comment "Completed Weeks:  
+Number of full weeks elapsed within a specified period, used for tracking workforce schedules or resident care timelines." .
+
+mmcg:Completed_Months
+    rdf:type owl:Class ;
+    rdfs:comment "Completed Months:  
+Number of full calendar months finalized for reporting, analysis, or operational review within MMCG business processes." .
+
+mmcg:Completed_Quarters
+    rdf:type owl:Class ;
+    rdfs:comment "Completed Quarters:  
+Financial periods fully closed and reported, reflecting finalized business performance and transactions within MMCG operations." .
+
+mmcg:Completed_Years
+    rdf:type owl:Class ;
+    rdfs:comment "Completed Years:
+Total full years of service or experience achieved by an individual within MMCG." .
+
+mmcg:Financial_Year
+    rdf:type owl:Class ;
+    rdfs:comment "Financial Year:  
+Twelve-month period used for budgeting, reporting, and financial management within MMCG." .
+
+mmcg:Financial_Month
+    rdf:type owl:Class ;
+    rdfs:comment "Financial Month:  
+The monthly period used for budgeting, reporting, and financial transactions within MMCG’s fiscal calendar." .
+
+mmcg:Financial_Month_Name
+    rdf:type owl:Class ;
+    rdfs:comment "Financial Month Name:  
+Designated name of the accounting month used for financial reporting and budgeting within MMCG." .
+
+mmcg:Financial_Quarter
+    rdf:type owl:Class ;
+    rdfs:comment "Financial Quarter:  
+A three-month period used for budgeting, reporting, and financial analysis within MMCG’s fiscal year." .
+
+mmcg:Financial_Year_Start_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Financial Year Start Date:
+Commencement date of the MMCG accounting period for annual budgeting and financial reporting." .
+
+mmcg:Financial_Year_End_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Financial Year End Date:  
+The designated date marking the end of MMCG’s annual financial reporting period." .
+
+mmcg:Financial_Week_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Financial Week Number:  
+Sequential week identifier within the MMCG financial year used for budgeting, reporting, and tracking financial activities consistently across business areas." .
+
+mmcg:Week_Start
+    rdf:type owl:Class ;
+    rdfs:comment "Week_Start:  
+Date marking the beginning of a business week for operational or reporting purposes." .
+
+mmcg:IsFutureDate
+    rdf:type owl:Class ;
+    rdfs:comment "Indicates whether a date occurs after the current date, used to identify planned or scheduled future activities or events." .
+
+mmcg:IsFutureWeek
+    rdf:type owl:Class ;
+    rdfs:comment "Indicates whether a specified week falls after the current calendar week for scheduling or planning purposes." .
+
+mmcg:LLM
+    rdf:type owl:Class ;
+    rdfs:comment "LLM:  
+Large Language Model trained to understand and generate human-like text, supporting MMCG in automating documentation, communication, and information retrieval within healthcare operations." .
+
+mmcg:LM
+    rdf:type owl:Class ;
+    rdfs:comment "LM:  
+A system-generated unique identifier assigned to a location within MMCG operational and reporting structures." .
+
+mmcg:PreviousWeek
+    rdf:type owl:Class ;
+    rdfs:comment "PreviousWeek:  
+The calendar week immediately before the current operational reporting week." .
+
+mmcg:Today
+    rdf:type owl:Class ;
+    rdfs:comment "Today:
+Current calendar date used for operational tracking and reporting within MMCG business processes." .
+
+mmcg:Week_Ending_Monday_
+    rdf:type owl:Class ;
+    rdfs:comment "Week Ending Monday:  
+Date marking the end of a reporting week concluding on Monday for business activity aggregation." .
+
+mmcg:Week_Start_Tuesday_
+    rdf:type owl:Class ;
+    rdfs:comment "Week_Start_Tuesday:  
+Start of the business week defined as Tuesday for scheduling and reporting purposes." .
+
+mmcg:IsFutureWeek_Tuesday_
+    rdf:type owl:Class ;
+    rdfs:comment "IsFutureWeek_Tuesday_:
+Indicator specifying if the date falls on a Tuesday in a forthcoming calendar week." .
+
+mmcg:WeekStart_Thursday
+    rdf:type owl:Class ;
+    rdfs:comment "WeekStart_Thursday:
+Week commencing on Thursday used as the reference start date for weekly reporting and operational planning." .
+
+mmcg:WeekEnd_Wednesday
+    rdf:type owl:Class ;
+    rdfs:comment "WeekEnd_Wednesday:  
+Designated Wednesday serving as the cut-off point for weekly reporting or operational cycles within MMCG." .
+
+mmcg:Month_Start
+    rdf:type owl:Class ;
+    rdfs:comment "Month_Start:  
+First day of the calendar month marking the beginning of a reporting or financial period." .
+
+mmcg:DaysInMonth
+    rdf:type owl:Class ;
+    rdfs:comment "Number of calendar days within a specific month relevant to operational or financial reporting periods." .
+
+mmcg:IsYesterday
+    rdf:type owl:Class ;
+    rdfs:comment "IsYesterday:  
+Indicator specifying whether a date falls one calendar day before the current day within reporting or operational processes." .
+
+mmcg:P2P_Company_CostCentreDescription
+    rdf:type owl:Class ;
+    rdfs:comment "Business area responsible for managing expenditure and reporting." .
+
+mmcg:P2P_Company_CostCentre
+    rdf:type owl:Class ;
+    rdfs:comment "Business area responsible for managing expenditure and reporting." .
+
+mmcg:P2P_Company_Company_ID
+    rdf:type owl:Class ;
+    rdfs:comment "Mapping identifier linking a company record in the Purchase to Pay system to the corresponding MMCG business entity." .
+
+mmcg:P2P_Company_Company_Name
+    rdf:type owl:Class ;
+    rdfs:comment "Supplier name as registered and recognised by MMCG procurement systems." .
+
+mmcg:P2P_CS_Company_Name
+    rdf:type owl:Class ;
+    rdfs:comment "Supplier business name associated with procurement and payment processes." .
+
+mmcg:P2P_CS_Company_Id
+    rdf:type owl:Class ;
+    rdfs:comment "Company Identifier used to associate records within the purchase-to-pay process across systems." .
+
+mmcg:P2P_CS_NominalCode
+    rdf:type owl:Class ;
+    rdfs:comment "Nominal Code:  
+Accounting classification used to categorise financial transactions within the Purchase to Pay process." .
+
+mmcg:P2P_CS_NominalDescription
+    rdf:type owl:Class ;
+    rdfs:comment "Nominal account description linked to procurement transactions for financial reporting and cost allocation." .
+
+mmcg:P2P_CS_CostCentre
+    rdf:type owl:Class ;
+    rdfs:comment "Business area responsible for managing expenditure and reporting." .
+
+mmcg:P2P_CS_CostCentreDescription
+    rdf:type owl:Class ;
+    rdfs:comment "Business area responsible for managing expenditure and reporting." .
+
+mmcg:P2P_CS_Supplier_Id
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to external organisations supplying goods or services to MMCG." .
+
+mmcg:P2P_CS_Supplier_Name
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to external organisations supplying goods or services to MMCG." .
+
+mmcg:P2P_DevDis_Invoice_Supplier
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_DevDis_Invoice_Supplier_Id
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_DevDis_Invoice_Company
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_DevDis_Invoice_Invoice_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_DevDis_Purchase_Order_Supplier
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to external organisations supplying goods or services to MMCG." .
+
+mmcg:P2P_DevDis_Purchase_Order_Supplier_Id
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to external organisations supplying goods or services to MMCG." .
+
+mmcg:P2P_DevDis_Purchase_Order_Company
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_DevDis_Unit_Price
+    rdf:type owl:Class ;
+    rdfs:comment "Unit price variance reflecting differences between expected and actual procurement costs within the Purchase to Pay process." .
+
+mmcg:P2P_DevDis_Invoice_Line_Unit_Price
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_DevDis_Purchase_Order_Line_Unit_Price
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_DevDis_Goods_Receipt_Line_Unit_Price
+    rdf:type owl:Class ;
+    rdfs:comment "Goods receipt line unit price for procurement activity deviations within the purchase-to-pay process." .
+
+mmcg:P2P_DevDis_Invoice_Line_Quantity
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_DevDis_Purchase_Order_Line_Quantity
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_DevDis_Goods_Receipt_Line_Quantity
+    rdf:type owl:Class ;
+    rdfs:comment "Quantity of goods or services confirmed as received against a purchase order line within the procurement to payment process." .
+
+mmcg:P2P_DevDis_Quantity
+    rdf:type owl:Class ;
+    rdfs:comment "Deviation Quantity:  
+The variance amount between expected and actual procurement quantities during the purchase to pay process." .
+
+mmcg:P2P_DevDis_Amount
+    rdf:type owl:Class ;
+    rdfs:comment "Deviation amount representing the variance between expected and actual procurement expenditure within the Purchase to Pay process." .
+
+mmcg:P2P_DevDis_Invoice_Total_Amount
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_DevDis_Deviation_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Deviation Type:  
+Category classifying variances between planned and actual procurement activities within the Purchase to Pay process." .
+
+mmcg:P2P_DevDis_Analyzed
+    rdf:type owl:Class ;
+    rdfs:comment "Deviation:
+Analyzed variances between expected and actual procurement activities within the Purchase to Pay process." .
+
+mmcg:P2P_DevDis_Current_Analyzer
+    rdf:type owl:Class ;
+    rdfs:comment "Deviation:
+Variance identifying differences between planned and actual procurement activities within the Purchase to Pay process." .
+
+mmcg:P2P_DevDis_Rejected
+    rdf:type owl:Class ;
+    rdfs:comment "Deviation Discrepancy Rejected due to non-compliance within the Purchase to Pay process requiring resolution before progression." .
+
+mmcg:P2P_DevDis_Approved
+    rdf:type owl:Class ;
+    rdfs:comment "Deviation approved by management indicating an acceptable variance between planned and actual procurement activities within the Purchase to Pay process." .
+
+mmcg:P2P_DevDis_Approval_Persons
+    rdf:type owl:Class ;
+    rdfs:comment "Deviation Approval Persons:
+Individuals authorised to review and approve variances in procurement activities within the Purchase to Pay process." .
+
+mmcg:P2P_DevDis_Comment
+    rdf:type owl:Class ;
+    rdfs:comment "Deviation Comment:  
+Explanation or justification provided for a variance between planned and actual procurement activities within the Purchase to Pay process." .
+
+mmcg:P2P_DevDis_Connected_With_Exception_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Deviation linked to specific procurement exceptions within the purchase-to-pay process." .
+
+mmcg:P2P_DevDis_Exception_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Deviation Exception Type:  
+Classification of variances occurring within the purchase-to-pay process requiring review or resolution." .
+
+mmcg:P2P_DevDis_Goods_Receipt_Line_Actual_Delivery_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Actual date when ordered goods or services are received and confirmed through the procurement to payment process." .
+
+mmcg:P2P_DevDis_Invoice_Net_Amount
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_DevDis_Invoice_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_DevDis_Invoice_Processing_Status
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_DevDis_Invoice_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_DevDis_Invoice_Line_Item_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_DevDis_Invoice_Line_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_DevDis_Purchase_Order_Company_Id
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_DevDis_Purchase_Order_Purchase_Order_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_DevDis_Purchase_Order_Register_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_DevDis_Purchase_Order_Line_Item_Description
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_DevDis_Purchase_Order_Line_Item_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_DevDis_Purchase_Order_Line_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_DevDis_Purchase_Order_Line_Order_Identifier
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_DevDis_Purchase_Order_Line_Two_way_matching
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_DevDis_InvoiceNo_CompanyId_SupplierId
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Supplier
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Actual_Payment_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Archived_Timestamp
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Company
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Company_Id
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Created_Timestamp
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Distribution
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Due_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Final_Posting_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Goods_in_Transit
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Has_rejections
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Has_short_payment_rejections
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Imported_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Invalidated_after_archived
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Invoice_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Invoice_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Latest_Comment
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Latest_Comment_By
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Latest_Comment_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Net_Amount
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_On_Hold
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Order_Identifier
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Order_Identifier_2
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Payment_Amount
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Preferred_Payment_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Preliminary_Posting_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Processing_Status
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Reason_Codes
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Received_Timestamp
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Reference
+    rdf:type owl:Class ;
+    rdfs:comment "Used to associate records between business entities, source systems, reporting structures or semantic models." .
+
+mmcg:P2P_Invoice_Straight_to_archive
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Supplier_Id
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Total_Amount
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Verified_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_InvoiceNo_CompanyId_SupplierId
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Archived_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Today
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Item_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Amount
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Order_Identifier
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Invoice_Net_Amount
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Invoice_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Invoice__Due_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Invoice_Supplier
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Item_Description
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Connection_Status
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Line_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Quantity
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Unit
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Unit_Price
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Invoice_Company
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Invoice_Company_Id
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Invoice_Invoice_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Invoice_Order_Identifier
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Invoice_Processing_Status
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Invoice_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Invoice_Supplier_Id
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Invoice_Created_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Invoice_Order_Identifier_2
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Order_Identifier_2
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_InvoiceNo_CompanyId_SupplierId
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_InvoiceDetails_Today
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_NominalDescription
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_NominalCode
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_CostCentreDescription
+    rdf:type owl:Class ;
+    rdfs:comment "Business area responsible for managing expenditure and reporting." .
+
+mmcg:P2P_Invoice_Lines_CostCentre
+    rdf:type owl:Class ;
+    rdfs:comment "Business area responsible for managing expenditure and reporting." .
+
+mmcg:P2P_Invoice_Lines_Invoice_Line_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_Net_Amount
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_Company_ID
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_Invoice_Created_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_Invoice_Due_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_Invoice_Invoice_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_Invoice_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_Invoice_On_Hold
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_Invoice_Order_Identifier
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_Invoice_Processing_Status
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_Invoice_Received_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_Invoice_Reference
+    rdf:type owl:Class ;
+    rdfs:comment "Used to associate records between business entities, source systems, reporting structures or semantic models." .
+
+mmcg:P2P_Invoice_Lines_Invoice_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_Supplier_ID
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_Supplier_Name
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_InvoiceNo_CompanyId_SupplierId
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_CostCentre_NominalCode_StartOfMonth
+    rdf:type owl:Class ;
+    rdfs:comment "Business area responsible for managing expenditure and reporting." .
+
+mmcg:P2P_Invoice_Lines_InvoiceDueDate_StartOfMonth
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_Today
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_Company_Name
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_Invoice_Created_Timestamp
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_Invoice_Net_Amount
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_Invoice_Order_Identifier_2
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Invoice_Lines_Invoice_Received_Timestamp
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Connected_Amount
+    rdf:type owl:Class ;
+    rdfs:comment "Value representing the financial total associated with linked purchase-to-pay transactions across procurement and finance." .
+
+mmcg:P2P_Linked_Connected_Quantity
+    rdf:type owl:Class ;
+    rdfs:comment "Quantity of goods or services linked to a purchase order within the end-to-end procurement process." .
+
+mmcg:P2P_Linked_Connected_Unit_Price
+    rdf:type owl:Class ;
+    rdfs:comment "Linked Unit Price:  
+Unit price associated with a connected procurement item or service within the purchase to pay process." .
+
+mmcg:P2P_Linked_Connection_Source
+    rdf:type owl:Class ;
+    rdfs:comment "Reference identifying the origin system or process linking purchase-to-pay activities within MMCG procurement workflows." .
+
+mmcg:P2P_Linked_Connection_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Type of relationship defining how procurement activities connect within the Purchase to Pay process." .
+
+mmcg:P2P_Linked_Exception_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Exception category identifying specific discrepancies within the Purchase to Pay process requiring resolution." .
+
+mmcg:P2P_Linked_Exception_Type_Amount
+    rdf:type owl:Class ;
+    rdfs:comment "Deviation amount linked to a specific procurement exception within the Purchase To Pay process." .
+
+mmcg:P2P_Linked_Manual
+    rdf:type owl:Class ;
+    rdfs:comment "P2P_Linked_Manual:  
+Manual procurement activity linked to the Purchase To Pay process for tracking non-automated transactions within MMCG." .
+
+mmcg:P2P_Linked_Goods_Receipt_Line_Actual_Delivery_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Actual date when the ordered goods or services were received and confirmed through the purchase to pay process." .
+
+mmcg:P2P_Linked_Goods_Receipt_Line_Amount
+    rdf:type owl:Class ;
+    rdfs:comment "Value of goods or services received linked to a purchase order within the end-to-end procurement process." .
+
+mmcg:P2P_Linked_Goods_Receipt_Line_Connected_Amount
+    rdf:type owl:Class ;
+    rdfs:comment "Value representing the monetary total linked to received goods or services within the end-to-end procurement process." .
+
+mmcg:P2P_Linked_Goods_Receipt_Line_Connected_Quantity
+    rdf:type owl:Class ;
+    rdfs:comment "Quantity of goods received linked to the corresponding purchase order line for accurate receipt and payment reconciliation." .
+
+mmcg:P2P_Linked_Goods_Receipt_Line_Delivery_Note
+    rdf:type owl:Class ;
+    rdfs:comment "Delivery note associated with a goods receipt line confirming receipt of ordered items in the purchase-to-pay process." .
+
+mmcg:P2P_Linked_Goods_Receipt_Line_Delivery_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Delivery number identifying the specific goods receipt line linked to the purchase to pay process." .
+
+mmcg:P2P_Linked_Goods_Receipt_Line_Fully_Connected
+    rdf:type owl:Class ;
+    rdfs:comment "Linked goods receipt line fully connected:
+Goods receipt line matched to corresponding purchase order and invoice documents, confirming complete procurement validation and reconciliation." .
+
+mmcg:P2P_Linked_Goods_Receipt_Line_Original_Unit_Price
+    rdf:type owl:Class ;
+    rdfs:comment "Original unit price recorded on the received goods line within the Purchase to Pay process prior to any adjustments or discounts." .
+
+mmcg:P2P_Linked_Goods_Receipt_Line_Quantity
+    rdf:type owl:Class ;
+    rdfs:comment "Quantity of goods or services confirmed as received against a linked purchase order line within MMCG procurement activities." .
+
+mmcg:P2P_Linked_Goods_Receipt_Line_Unit_Price
+    rdf:type owl:Class ;
+    rdfs:comment "Unit price applied to each goods receipt line within the purchase-to-pay process." .
+
+mmcg:P2P_Linked_Invoice_Actual_Payment_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Company
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Company_Id
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Created_Timestamp
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Due_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Final_Posting_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Final_Posting_Date_Purchasing_System
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Final_Voucher_Number_Purchasing_System
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Finally_Booked
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Invoice_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Net_Amount
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_On_Hold
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Order_Identifier
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Payment_Amount
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Payment_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Payment_Status
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Preliminary_Posting_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Processing_Status
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Supplier
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Supplier_Id
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Total_Amount
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Line_Amount
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Line_Item_Description
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Line_Item_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Line_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Line_Order_Identifier
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Line_Order_Identifier_2
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Line_Quantity
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Invoice_Line_Unit_Price
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_Linked_Purchase_Order_Purchase_Order_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_Linked_Purchase_Order_Reference
+    rdf:type owl:Class ;
+    rdfs:comment "Used to associate records between business entities, source systems, reporting structures or semantic models." .
+
+mmcg:P2P_Linked_Purchase_Order_Reference_2
+    rdf:type owl:Class ;
+    rdfs:comment "Used to associate records between business entities, source systems, reporting structures or semantic models." .
+
+mmcg:P2P_Linked_Purchase_Order_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_Linked_Purchase_Order_Line_Item_Description
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_Linked_Purchase_Order_Line_Item_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_Linked_Purchase_Order_Line_Line_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_Linked_Purchase_Order_Line_Order_Identifier
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_Linked_Purchase_Order_Line_Order_Identifier_2
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_Linked_Purchase_Order_Line_Quantity
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_Linked_Purchase_Order_Line_Reference
+    rdf:type owl:Class ;
+    rdfs:comment "Used to associate records between business entities, source systems, reporting structures or semantic models." .
+
+mmcg:P2P_Linked_Purchase_Order_Line_Reference_2
+    rdf:type owl:Class ;
+    rdfs:comment "Used to associate records between business entities, source systems, reporting structures or semantic models." .
+
+mmcg:P2P_Linked_Purchase_Order_Line_Two_way_matching
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_Linked_Purchase_Order_Line_Unit_Price
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_Linked_InvoiceNo_CompanyId_SupplierId
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_POLines_Purchase_Order_Active
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_POLines_Purchase_Order__Additional_PO_numbers
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_POLines_Purchase_Order_Archived
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_POLines_Purchase_Order_Company
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_POLines_Purchase_Order_Confirmation_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_POLines_Purchase_Order_Confirmed_By
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_POLines_Purchase_Order_Imported_Timestamp
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_POLines_Purchase_Order_Processing_Status
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_POLines_Purchase_Order_Purchase_Order_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_POLines_Purchase_Order_Received_By
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_POLines_Purchase_Order_Register_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_POLines_Purchase_Order_Revision_number
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_POLines_Purchase_Order_Sent_to_Supplier_By
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to external organisations supplying goods or services to MMCG." .
+
+mmcg:P2P_POLines_Purchase_Order_Sent_to_Supplier_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to external organisations supplying goods or services to MMCG." .
+
+mmcg:P2P_POLines_Purchase_Order_Supplier
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to external organisations supplying goods or services to MMCG." .
+
+mmcg:P2P_POLines_Purchase_Order_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_POLines_Category
+    rdf:type owl:Class ;
+    rdfs:comment "Purchase to Pay line item classification used to categorise procurement goods or services within MMCG processes." .
+
+mmcg:P2P_POLines_Item_Description
+    rdf:type owl:Class ;
+    rdfs:comment "Item Description:  
+Detailed identification of goods or services ordered within a purchase order line." .
+
+mmcg:P2P_POLines_Item_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Item identifier uniquely assigned within the purchase to pay process for tracking ordered goods or services." .
+
+mmcg:P2P_POLines_Line_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Sequential identifier for individual line items within a purchase order in the procurement to payment process." .
+
+mmcg:P2P_POLines_Order_Identifier_2
+    rdf:type owl:Class ;
+    rdfs:comment "Purchase order number linking procurement lines to the originating authorised purchase request." .
+
+mmcg:P2P_POLines_Ordered_Amount
+    rdf:type owl:Class ;
+    rdfs:comment "Ordered value of procurement line items within the Purchase to Pay process before receipt confirmation." .
+
+mmcg:P2P_POLines_Ordered_Quantity
+    rdf:type owl:Class ;
+    rdfs:comment "Quantity of goods or services authorised for procurement within a purchase order line under the end-to-end purchase to pay process." .
+
+mmcg:P2P_POLines_Ordered_Unit_Price
+    rdf:type owl:Class ;
+    rdfs:comment "Ordered unit price approved for procurement line items within the purchase to pay process." .
+
+mmcg:P2P_POLines_Reference
+    rdf:type owl:Class ;
+    rdfs:comment "Used to associate records between business entities, source systems, reporting structures or semantic models." .
+
+mmcg:P2P_POLines_Reference_2
+    rdf:type owl:Class ;
+    rdfs:comment "Used to associate records between business entities, source systems, reporting structures or semantic models." .
+
+mmcg:P2P_POLines_Requested_Delivery_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Requested delivery date:
+Scheduled date for receipt of goods or services as specified in the purchase order line." .
+
+mmcg:P2P_POLines_Two_way_matching
+    rdf:type owl:Class ;
+    rdfs:comment "Two-way matching process verifying purchase order details against supplier invoice before payment approval." .
+
+mmcg:P2P_POLines_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Purchase line item category indicating the nature of goods or services within the Purchase To Pay process." .
+
+mmcg:P2P_POLines_Purchase_Requisition_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Purchase Requisition Number:  
+Unique identifier for an authorised request to procure goods or services within the Purchase to Pay process." .
+
+mmcg:P2P_POLines_Order_Identifier
+    rdf:type owl:Class ;
+    rdfs:comment "Purchase Order line unique identifier linking procurement requests to specific goods or services within MMCG care operations." .
+
+mmcg:P2P_POLines_Purchase_Order_Company_Id
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_POLines_Purchase_Order_Supplier_Id
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to external organisations supplying goods or services to MMCG." .
+
+mmcg:P2P_POLines_Purchase_Order_Register_Date_StartOfMonth
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_Purchase_Orders_Category_Code
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_Purchase_Orders_Category_Name
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_Purchase_Orders_NominalCodeDescription
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_Purchase_Orders_NominalCode
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_Purchase_Orders_CostCentreDescription
+    rdf:type owl:Class ;
+    rdfs:comment "Business area responsible for managing expenditure and reporting." .
+
+mmcg:P2P_CostCentre_MACode_StartOfMonth
+    rdf:type owl:Class ;
+    rdfs:comment "Business area responsible for managing expenditure and reporting." .
+
+mmcg:P2P_POLines_IdentifierSupplierItem
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to external organisations supplying goods or services to MMCG." .
+
+mmcg:P2P_PO_Purchase_Order_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_PO_Purchase_Order_Amount
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_PO_Category_Code
+    rdf:type owl:Class ;
+    rdfs:comment "Procurement classification used to group purchase orders by goods or services within the purchase-to-pay process." .
+
+mmcg:P2P_PO_Category_Name
+    rdf:type owl:Class ;
+    rdfs:comment "Purchase order classification defining the type or category of goods or services requested within the procurement process." .
+
+mmcg:P2P_PO_NominalCodeDescription
+    rdf:type owl:Class ;
+    rdfs:comment "Nominal code description detailing the financial classification for purchase order expenditure within MMCG accounting." .
+
+mmcg:P2P_PO_NominalCode
+    rdf:type owl:Class ;
+    rdfs:comment "Nominal Code:  
+Financial classification code assigned to purchase orders for accurate budgeting and expenditure tracking within designated cost centres." .
+
+mmcg:P2P_PO_CostCentreDescription
+    rdf:type owl:Class ;
+    rdfs:comment "Business area responsible for managing expenditure and reporting." .
+
+mmcg:P2P_PO_CostCentre
+    rdf:type owl:Class ;
+    rdfs:comment "Business area responsible for managing expenditure and reporting." .
+
+mmcg:P2P_PO_Item_Additional_Numbers
+    rdf:type owl:Class ;
+    rdfs:comment "Additional identifiers associated with a purchase order item for tracking, reference, or integration with supplier and internal procurement systems." .
+
+mmcg:P2P_PO_Item_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Unique identifier assigned to each individual purchase order line within the Purchase To Pay process." .
+
+mmcg:P2P_PO_Item_Supplier_Item_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to external organisations supplying goods or services to MMCG." .
+
+mmcg:P2P_PO_Purchase_Order_Active
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_PO_Purchase_Order_Additional_PO_numbers
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_PO_Purchase_Order_Company
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_PO_Purchase_Order_Company_ID
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_PO_Purchase_Order_Due_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_PO_Purchase_Order_Order_Identifier
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_PO_Purchase_Order_Order_Identifier_2
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_PO_Purchase_Order_Processing_Status
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_PO_Purchase_Order_Purchase_Order_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_PO_Purchase_Order_Reference
+    rdf:type owl:Class ;
+    rdfs:comment "Used to associate records between business entities, source systems, reporting structures or semantic models." .
+
+mmcg:P2P_PO_Purchase_Order_Reference_2
+    rdf:type owl:Class ;
+    rdfs:comment "Used to associate records between business entities, source systems, reporting structures or semantic models." .
+
+mmcg:P2P_PO_Purchase_Order_Register_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_PO_Purchase_Order_Supplier
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to external organisations supplying goods or services to MMCG." .
+
+mmcg:P2P_PO_Purchase_Order_Supplier_Id
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to external organisations supplying goods or services to MMCG." .
+
+mmcg:P2P_PO_Purchase_Requisition_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Purchase requisition reference used to initiate and authorise procurement of goods or services within MMCG." .
+
+mmcg:P2P_PO_IdentifierSupplierItem
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to external organisations supplying goods or services to MMCG." .
+
+mmcg:P2P_Requisitions_CostCentreDescription
+    rdf:type owl:Class ;
+    rdfs:comment "Business area responsible for managing expenditure and reporting." .
+
+mmcg:P2P_Requisitions_Requisition_Line_Supplier
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to external organisations supplying goods or services to MMCG." .
+
+mmcg:P2P_Requisitions_Requisition_Created_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Date when a procurement request is initiated to begin purchasing goods or services." .
+
+mmcg:P2P_Requisitions_Amount
+    rdf:type owl:Class ;
+    rdfs:comment "Total monetary value requested through authorised procurement requisitions within the purchase to pay process." .
+
+mmcg:P2P_Requisitions_Requisition_Requisition_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Unique identifier assigned to each authorised purchase requisition within the procurement to payment process." .
+
+mmcg:P2P_Requisitions_Last_Approver
+    rdf:type owl:Class ;
+    rdfs:comment "Final authoriser responsible for approving purchase requisitions within the purchase to pay process." .
+
+mmcg:P2P_Requisitions_Requisition_Processing_Status
+    rdf:type owl:Class ;
+    rdfs:comment "Requisition processing status indicating the current stage or approval state within the purchase to pay workflow." .
+
+mmcg:P2P_Requisitions_Authorization_Status
+    rdf:type owl:Class ;
+    rdfs:comment "Approval status indicating whether a purchase requisition has been authorised for procurement processing." .
+
+mmcg:P2P_Requisitions_NominalCodeDescription
+    rdf:type owl:Class ;
+    rdfs:comment "Nominal code description detailing the financial category associated with purchase requisitions in the procurement process." .
+
+mmcg:P2P_Requisitions_NominalCode
+    rdf:type owl:Class ;
+    rdfs:comment "Nominal Code:  
+Financial classification used to record and track procurement expenditures against approved budget categories." .
+
+mmcg:P2P_Requisitions_CostCentre
+    rdf:type owl:Class ;
+    rdfs:comment "Business area responsible for managing expenditure and reporting." .
+
+mmcg:P2P_Requisitions_Item_Item_Description
+    rdf:type owl:Class ;
+    rdfs:comment "Description of goods or services requested for procurement within a purchase to pay requisition." .
+
+mmcg:P2P_Requisitions_Item_Item_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Unique identifier assigned to individual items within a purchase requisition in the procurement process." .
+
+mmcg:P2P_Requisitions_Item_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Item classification within the purchase to pay process defining the category or nature of requisitioned goods or services." .
+
+mmcg:P2P_Requisitions_Requisition_Company
+    rdf:type owl:Class ;
+    rdfs:comment "Company associated with initiating and managing purchase requisitions within the procurement process." .
+
+mmcg:P2P_Requisitions_Requisition_Company_Id
+    rdf:type owl:Class ;
+    rdfs:comment "Company identifier linked to the requisition origin within the Purchase to Pay process." .
+
+mmcg:P2P_Requisitions_Requisition_Line_Line_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Line Number:  
+Sequential identifier assigned to individual items within a purchase requisition for tracking and reference throughout the procurement process." .
+
+mmcg:P2P_Requisitions_Requisition_Line_Supplier_Id
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to external organisations supplying goods or services to MMCG." .
+
+mmcg:P2P_TaskAssignments_Company_Id
+    rdf:type owl:Class ;
+    rdfs:comment "Company Identifier:
+Unique code representing the supplier organisation assigned procurement tasks within the Purchase to Pay process." .
+
+mmcg:P2P_TaskAssignments_Company_Name
+    rdf:type owl:Class ;
+    rdfs:comment "Company Name:
+Supplier or vendor organisation associated with purchase to pay task assignments." .
+
+mmcg:P2P_TaskAssignments_Document_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Document type classification used to categorise procurement tasks within the purchase to pay process." .
+
+mmcg:P2P_TaskAssignments_Invoice_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_TaskAssignments_Invoice_Due_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_TaskAssignments_Invoice_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:P2P_TaskAssignments_Purchase_Order_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to authorised procurement requests issued to suppliers." .
+
+mmcg:P2P_TaskAssignments_Purchase_Requisition_Number
+    rdf:type owl:Class ;
+    rdfs:comment "Purchase Requisition Number:  
+Unique identifier for an authorised internal request to initiate procurement of goods or services within the Purchase to Pay process." .
+
+mmcg:P2P_TaskAssignments_Supplier_Id
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to external organisations supplying goods or services to MMCG." .
+
+mmcg:P2P_TaskAssignments_Supplier_Name
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to external organisations supplying goods or services to MMCG." .
+
+mmcg:P2P_TaskAssignments_Action_Performed
+    rdf:type owl:Class ;
+    rdfs:comment "Action completed within the Purchase To Pay process to progress procurement activities or resolve tasks." .
+
+mmcg:P2P_TaskAssignments_Assigned_To
+    rdf:type owl:Class ;
+    rdfs:comment "Individual responsible for executing or managing a specific task within the purchase to pay process." .
+
+mmcg:P2P_TaskAssignments_Assignment_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Assignment Type:  
+Category defining the specific procurement task within the Purchase to Pay process, such as review, approval, or delivery verification." .
+
+mmcg:P2P_TaskAssignments_Close_Type
+    rdf:type owl:Class ;
+    rdfs:comment "Closure reason indicating the completion status of a purchase-to-pay task within MMCG procurement processes." .
+
+mmcg:P2P_TaskAssignments_Closed_By
+    rdf:type owl:Class ;
+    rdfs:comment "Individual or system completing and closing a procurement task within the Purchase To Pay process." .
+
+mmcg:P2P_TaskAssignments_Delegated
+    rdf:type owl:Class ;
+    rdfs:comment "Delegated task assignments within the Purchase to Pay process for managing procurement activities on behalf of others." .
+
+mmcg:P2P_TaskAssignments_Delegated_From
+    rdf:type owl:Class ;
+    rdfs:comment "Records identifying tasks delegated from an individual within the Purchase to Pay process for effective workload distribution and accountability." .
+
+mmcg:P2P_TaskAssignments_Delegating_User
+    rdf:type owl:Class ;
+    rdfs:comment "Delegating user responsible for assigning tasks within the Purchase to Pay process." .
+
+mmcg:P2P_TaskAssignments_Duration
+    rdf:type owl:Class ;
+    rdfs:comment "Duration allocated to complete a specific activity within the end-to-end procurement process from requisition through payment." .
+
+mmcg:P2P_TaskAssignments_Escalated
+    rdf:type owl:Class ;
+    rdfs:comment "Escalated procurement tasks requiring urgent attention within the Purchase To Pay process." .
+
+mmcg:P2P_TaskAssignments_Escalated_From
+    rdf:type owl:Class ;
+    rdfs:comment "Requests or issues escalated from initial procurement tasks requiring higher-level attention within the purchase-to-pay process." .
+
+mmcg:P2P_TaskAssignments_Escalating_User
+    rdf:type owl:Class ;
+    rdfs:comment "User responsible for managing and escalating purchase-to-pay tasks requiring additional attention or resolution." .
+
+mmcg:P2P_TaskAssignments_Review_Requester
+    rdf:type owl:Class ;
+    rdfs:comment "Individual responsible for reviewing and approving procurement tasks within the purchase-to-pay process." .
+
+mmcg:P2P_TaskAssignments_Task_Assignment_Id
+    rdf:type owl:Class ;
+    rdfs:comment "Task Assignment Identifier:
+Unique reference for individual procurement task allocation within the Purchase to Pay process." .
+
+mmcg:P2P_TaskAssignments_Task_Completed_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Date when a procurement task within the Purchase to Pay process was completed and recorded." .
+
+mmcg:P2P_TaskAssignments_Task_Created_Date
+    rdf:type owl:Class ;
+    rdfs:comment "Task creation date indicating when a purchase to pay activity was initiated." .
+
+mmcg:P2P_TaskAssignments_Task_Id
+    rdf:type owl:Class ;
+    rdfs:comment "Task Identifier:
+Unique reference assigned to a specific activity within the Purchase To Pay process for tracking and management purposes." .
+
+mmcg:P2P_TaskAssignments_Task_Name
+    rdf:type owl:Class ;
+    rdfs:comment "P2P Task Assignments Task Name:
+Specific procurement activity or responsibility item within the Purchase To Pay workflow." .
+
+mmcg:P2P_TaskAssignments_InvoiceNo_CompanyId_SupplierId
+    rdf:type owl:Class ;
+    rdfs:comment "Information relating to supplier invoice processing and payment." .
+
+mmcg:'P2P_TaskAssignments_Assigned_To___Copy.1'
+    rdf:type owl:Class ;
+    rdfs:comment "P2P Task Assignments - Assigned To:  
+Individual or role responsible for completing procurement-related tasks within the purchase-to-pay process." .
+
+mmcg:'P2P_TaskAssignments_Assigned_To___Copy.2'
+    rdf:type owl:Class ;
+    rdfs:comment "P2P Task Assignments - Assigned To:  
+
+Individual or role responsible for executing a specific procurement process task within the Purchase To Pay cycle." .
+
+mmcg:Manager_Flag
+    rdf:type owl:Class ;
+    rdfs:comment "Indicates if an employee holds a managerial position within MMCG’s organisational structure." .
+
+mmcg:P2P_TaskAssignments_Duration_DaysHoursMins
+    rdf:type owl:Class ;
+    rdfs:comment "P2P Task Assignments Duration DaysHoursMins:  
+Time span allocated for completion of procurement tasks, expressed in days, hours, and minutes within the purchase-to-pay process." .
+
+mmcg:P2P_TaskAssignments_Assigned_To_Name
+    rdf:type owl:Class ;
+    rdfs:comment "Name of the individual responsible for completing assigned tasks within the purchase-to-pay process." .
+
+mmcg:P2P_TaskAssignments_Assigned_To_Category
+    rdf:type owl:Class ;
+    rdfs:comment "Assigned category identifying the specific role or group responsible for task completion within the purchase-to-pay process." .
+
+mmcg:'P2P_D.01.DevDis_Total_Amount'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Total monetary value of all development-related disbursements processed during the specified period." ;
+    rdfs:label "Ratio" .
+
+mmcg:'P2P_TA.03.Invoices_Task_Count'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Number of tasks associated with processing and managing invoices within the procure-to-pay cycle." ;
+    rdfs:label "Ratio" .
+
+mmcg:'P2P_TA.02.PurchaseReq_Task_Count'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Number of tasks created to initiate and approve purchase requisitions within a specified period." ;
+    rdfs:label "Ratio" .
+
+mmcg:'P2P_PO.01.OrderedAmountLines'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Total quantity of items requested across all purchase order lines within the procurement to payment process." ;
+    rdfs:label "Percentage" .
+
+mmcg:'P2P_PO.03.POValue_WeekEndOccupancy'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Total purchase order value processed during weekends, indicating procurement activity and potential vendor engagement outside regular business days." ;
+    rdfs:label "Percentage" .
+
+mmcg:'P2P_PO.04.POValue_MonthAvgOccupancy'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Average monthly value of purchase orders adjusted for occupancy rates, reflecting procurement activity relative to available capacity." ;
+    rdfs:label "Percentage" .
+
+mmcg:'P2P_TA.01.AverageDurationTime'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The typical time span taken to complete the entire procure-to-pay cycle from purchase order creation to final payment." ;
+    rdfs:label "Ratio" .
+
+mmcg:'P2P_PO.02.PurchaseOrders'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Documents issued to suppliers requesting goods or services, detailing quantities, descriptions, and agreed prices for procurement purposes." ;
+    rdfs:label "Ratio" .
+
+mmcg:'P2P_I.01.InvoiceCount'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Total number of invoices processed within a specified period in the procure-to-pay cycle." ;
+    rdfs:label "Ratio" .
+
+mmcg:'P2P_B.01.BudgetNegativesOnly'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Amounts representing budgeted expenses or allocations recorded as negative values, indicating planned outflows or reductions in financial resources." ;
+    rdfs:label "Ratio" .
+
+mmcg:'P2P_B.02.Budget_PurchaseOrders'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "A financial plan detailing expected expenditures, specifically tracking authorized purchase orders within an organization's procurement process." ;
+    rdfs:label "Percentage" .
+
+mmcg:'P2P_B.03.BudgetUsedPercent'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of the approved budget that has been spent within a specified period or project phase." ;
+    rdfs:label "Percentage" .
+
+mmcg:'P2P_PO.05.PurchaseOrderLinesAmount£'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Total monetary value of all purchase order lines, expressed in British pounds." ;
+    rdfs:label "Ratio" .
+
+mmcg:'P2P_PO.06.PurchaseOrderLinesQuantity'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Total number of purchase order lines processed within a specified period." ;
+    rdfs:label "Ratio" .
+
+mmcg:'P2P_I.02.InvoiceDetailsQuantity'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Number of units or items specified on an invoice for goods or services purchased in the procure-to-pay process." ;
+    rdfs:label "Ratio" .
+
+mmcg:'P2P_I.03.InvoiceDetailsAmount£'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The total monetary value specified on an invoice for goods or services provided." ;
+    rdfs:label "Sum" .
+
+mmcg:_Daily_Occupancy
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of available units or spaces occupied by customers or tenants each day." ;
+    rdfs:label "KPI" .
+
+mmcg:_TotalBedCapcity
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The total number of beds available in a healthcare facility for patient accommodation at any given time." ;
+    rdfs:label "KPI" .
+
+mmcg:_TotalRoomCount
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The total number of guestrooms available in a hotel or property for occupancy by guests." ;
+    rdfs:label "KPI" .
+
+mmcg:'_O.1.DailyOcccupancyWith_Block_Bed'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The percentage of available beds occupied by patients daily, including those reserved as block beds." ;
+    rdfs:label "KPI" .
+
+mmcg:'_O.2.1.DailyOcccupancyWithout_Block_Bed'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of available beds occupied daily, excluding those blocked or unavailable for patient assignment." ;
+    rdfs:label "KPI" .
+
+mmcg:_BlockbedResidents
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Individuals residing in a specified building or complex, often tracked for management, security, or service provision purposes." ;
+    rdfs:label "KPI" .
+
+mmcg:'_F.1.Monthend_Total_Fees'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Total fees charged by a company at the end of a month, including all applicable service, transaction, and processing fees." ;
+    rdfs:label "KPI" .
+
+mmcg:'_F.2.Monthend_Total_Occupancy'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of available units occupied at the end of the month, indicating overall space utilization." ;
+    rdfs:label "KPI" .
+
+mmcg:'_F.3.Monthend_AWF'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Outstanding workforce allocation figures recorded at the close of the month, reflecting current staffing and resource deployment status." ;
+    rdfs:label "KPI" .
+
+mmcg:'_O.3.1.WeekendWedOcccupancyWithout_Block_Bed'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of occupied beds on Wednesdays excluding those blocked or unavailable for use." ;
+    rdfs:label "KPI" .
+
+mmcg:'_O.4.1.MonthendWedOcccupancyWithout_Block_Bed'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of available beds occupied at month-end Wednesday, excluding those designated as block beds." ;
+    rdfs:label "KPI" .
+
+mmcg:'_V.1.Daily_BedVacancy'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Number of hospital beds unoccupied and available for patient use on a given day." ;
+    rdfs:label "KPI" .
+
+mmcg:'_V.2.Weekend_BedVacancy'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The total number of unoccupied beds available in a facility during the weekend period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_V.3.Monthend_BedVacancy'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of hospital beds unoccupied at the end of the month, indicating available capacity for patient admissions." ;
+    rdfs:label "KPI" .
+
+mmcg:'_O.2.2.DailyOccupancyPercent'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The percentage of available space or rooms occupied by customers on a specific day." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_O.3.2.WeekendOccupancyPercent'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The percentage of available units or rooms occupied during weekends, indicating weekend demand and utilization rates." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_O.4.2.MonthendOccupancyPercent'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of available units or spaces occupied at the end of the month, indicating utilization or capacity performance." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_O.2.3.DailyOccupancyPercentPriorWeeks'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of available units occupied daily, averaged over the previous weeks to track short-term occupancy trends." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_O.3.3.WeekendOccupancyPercentPriorWeeks'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of available units or rooms occupied during weekends in previous weeks, indicating past weekend utilization trends." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_O.4.3.MonthendOccupancyPercentPriorMonths'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of occupied units measured at the end of previous months compared to total available units, indicating past occupancy levels." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_O.3.1.WeekendWedOcccupancyPriorWeeks'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of hotel rooms occupied on Wednesdays during weekends in prior weeks." ;
+    rdfs:label "KPI" .
+
+mmcg:'_O.4.1.MonthendWedOcccupancyPriorMonths'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of available units occupied at the end of the month, measured on Wednesdays, for previous months." ;
+    rdfs:label "KPI" .
+
+mmcg:'_A.1.NewAdmissions'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The number of individuals newly enrolled or registered within a specific period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_A.2.ReAdmissions'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Patients who are admitted to a healthcare facility again within a specific time period after being discharged." ;
+    rdfs:label "KPI" .
+
+mmcg:'_D.1.PermanentDischarges'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Total number of employees permanently leaving the organization during a specific period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_D.2.TemporaryDischarges'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Releases of substances or waste from a facility into the environment for a limited duration, typically regulated and monitored." ;
+    rdfs:label "KPI" .
+
+mmcg:'_D.3.Deaths'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The total number of individual deaths recorded within a specific population or area during a given time period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_M.1.Movement'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The process of transferring goods, services, or information from one location to another within a supply chain or operational workflow." ;
+    rdfs:label "KPI" .
+
+mmcg:'_E.1.New_Enquiries'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Count of new customer inquiries received within a specific time period indicating potential sales opportunities." ;
+    rdfs:label "KPI" .
+
+mmcg:'_AE.1.AdmittedEnquiriesTotal'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Total number of inquiries officially accepted or recorded by a business or organization within a specific period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_AE.2.AdmittedEnquiriesSameWeek'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Number of inquiries received and accepted within the same week for evaluation or processing." ;
+    rdfs:label "KPI" .
+
+mmcg:'_AE.3.AdmittedEnquiriesOtherWeek'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Number of officially accepted customer inquiries received during a specified week other than the current one." ;
+    rdfs:label "KPI" .
+
+mmcg:'_E.2.Active_Enquiries'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Number of ongoing requests or inquiries currently being processed or handled by a business or organization." ;
+    rdfs:label "KPI" .
+
+mmcg:'_E.3.Total_EnquiriesUnique'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Count of distinct requests or questions submitted by individuals within a specified period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_E.4.Followed_EnquiriesUnique'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Count of distinct enquiries tracked to assess customer interest or follow-up requirements within a specified period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_E.5.Rolling_30Day_Enquiries'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The total number of enquiries received over the most recent 30-day period, updated daily to reflect current trends." ;
+    rdfs:label "KPI" .
+
+mmcg:'_E.6.Rolling_30Day_Admitted_Enquiries'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The total number of admitted enquiries recorded over the past 30 days, updated daily to reflect recent activity." ;
+    rdfs:label "KPI" .
+
+mmcg:'_E.7.Rollin_30Day_Conversion_RatePercent'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of users who completed a desired action within 30 days after a specific event or interaction." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_E.8.Enquiry_Number_of_follow_ups'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Count of additional contacts made to obtain more information or clarification related to an initial inquiry." ;
+    rdfs:label "KPI" .
+
+mmcg:'_F.4.Weekly_AWF'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Average weekly hours worked by employees within a specific period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_F.4.Weekly_AWFPriorWeeks'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Average work hours forecasted for each week, calculated using data from previous weeks to predict future labor needs." ;
+    rdfs:label "KPI" .
+
+mmcg:'_F.5.Sum_weekly_Fees'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Total amount of fees collected within a specified week from sales, services, or subscriptions." ;
+    rdfs:label "KPI" .
+
+mmcg:'_F.5.Distinct_Resident_Charge_rate'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The percentage of unique residents charged within a specific period compared to the total resident population." ;
+    rdfs:label "KPI" .
+
+mmcg:'_M.2.MovementAndText'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "A feature enabling the repositioning of text elements within documents or presentations for enhanced layout and design flexibility." ;
+    rdfs:label "KPI" .
+
+mmcg:'_O.3.1.WOWWedOccupancyDiff'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Weekly variation in Wednesday occupancy rates compared to the previous week, indicating changes in space utilization or booking trends." ;
+    rdfs:label "KPI" .
+
+mmcg:'_O.3.1.WOWWedOccupancyDiff_AndText'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Difference in occupancy rates comparing current Wednesday to the previous week, expressed as a percentage and accompanied by descriptive text." ;
+    rdfs:label "KPI" .
+
+mmcg:'_AE.1.WOWWedAdmittedEnquiriesTotalDiff'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Week-over-week change in total admitted enquiries recorded on Wednesday, showing the difference from the previous week's count." ;
+    rdfs:label "KPI" .
+
+mmcg:'_AE.1.WOWWedAdmittedEnquiriresTotalDiff_AndText'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Difference and commentary on total admitted enquiries compared week-over-week for Wednesdays." ;
+    rdfs:label "KPI" .
+
+mmcg:'_E.1.WOWWedNewEnquiries_Diff'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Difference in the number of new enquiries received on Wednesdays compared to the previous week." ;
+    rdfs:label "KPI" .
+
+mmcg:'_E.1.WOWWedNewEnquiries_Diff_AndText'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Difference and commentary on new customer inquiries received on Wednesdays compared to the previous week." ;
+    rdfs:label "KPI" .
+
+mmcg:'_O.2.1.DailyOccupancyWithoutBlockBedDiff'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Difference in daily occupied beds excluding those blocked, comparing current versus previous periods or benchmarks." ;
+    rdfs:label "KPI" .
+
+mmcg:'_O.2.1.DailyOccupancyWithoutBlockBedDiff_AndText'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Difference and commentary on daily occupancy rates excluding blocked beds, showing variations in available patient capacity over time." ;
+    rdfs:label "KPI" .
+
+mmcg:'_B.1.Block_Bed_Conversion'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The process of changing a block or bed unit into a different functional space or configuration for optimized use." ;
+    rdfs:label "KPI" .
+
+mmcg:_Weekend_Blockbed_Residents
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Number of residents staying in block bookings over the weekend period." ;
+    rdfs:label "KPI" .
+
+mmcg:_Monthend_Blockbed_Residents
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Number of residents occupying block beds recorded at the end of each month." ;
+    rdfs:label "KPI" .
+
+mmcg:'_O.3.1.WeekendWedOcccupancyWith_Block_Bed'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of occupied beds during weekend Wednesdays, including those blocked or reserved, indicating utilization of available capacity." ;
+    rdfs:label "KPI" .
+
+mmcg:'_O.4.1.MonthendWedOcccupancyWith_Block_Bed'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of occupied beds, including blocked beds, measured at month-end on Wednesdays in a healthcare facility." ;
+    rdfs:label "KPI" .
+
+mmcg:'_O.4.1.MonthendWedOccupancyDiff'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Difference in occupancy rates measured at month-end Wednesdays compared to a baseline or previous period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_O.4.1.MonthendWedOccupancyDiff_AndText'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Difference in occupancy rates measured at month-end Wednesdays, indicating changes in space utilization with accompanying explanatory text." ;
+    rdfs:label "KPI" .
+
+mmcg:'_E.9.Discontinued_Enquiries'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Queries or requests regarding products or services that are no longer offered by the company." ;
+    rdfs:label "KPI" .
+
+mmcg:'_E.10.Waiting_Enquiries'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Number of pending customer requests or inquiries awaiting response or resolution within a specified timeframe." ;
+    rdfs:label "KPI" .
+
+mmcg:'_E.11.Rejected_Enquiries'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Enquiries that were reviewed and not accepted or approved for further processing or consideration." ;
+    rdfs:label "KPI" .
+
+mmcg:'__3CXV3.1_Calls_Forwarded_to_Connect'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Calls redirected from the primary line to an alternative contact or system for handling." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CXV3.2.1Average_Answered_Calls_by_Agents'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Average number of calls successfully answered by agents within a specific period, indicating customer service responsiveness and agent efficiency." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CXV3.3_Average_UnAnswered_Calls'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The average number of incoming calls not answered by agents over a specific period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CXV3.4_Enquiries_Transferred_by_Agents'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Number of customer inquiries redirected by agents to other departments or specialists during a specific period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CXV3.5_Sum_of_Dates'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Total count of individual dates aggregated within a specified period or dataset." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CXV3.6_Total_Answered_Calls'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Total number of calls successfully answered by agents or automated systems within a specified period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CXV3.7_Total_Answered_Calls__by_Others'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Number of calls answered by agents other than the primary assigned representative during a specific period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CXV3.8_Total_Answered_Enquiries_by_Agent'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Ratio of calls answered to total enquiries handled by an agent, indicating individual responsiveness and workload efficiency." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CXV3.9Total_Number_of_Calls_Received'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The total count of inbound calls handled within a specific period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CXV3.9.1_Total_Unanswered_Calls'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The count of incoming calls that were not answered during a specific period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CXV2.1_Average_Answered_Calls_by_Agents'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The average number of calls successfully answered by agents within a specified period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CXV2.2_Average_UnAnswered_Calls'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The average number of incoming calls not answered by agents during a specific period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CXV2.3_Sum_of_Dates'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Total count of specific date occurrences aggregated over a defined period or dataset." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CXV2.4_Total_Answered_Enquiries_by_Agents'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Number of customer inquiries successfully handled by agents within a specific period, indicating agent responsiveness and service efficiency." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CXV2.5_Total_Answered_Calls'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Total number of inbound calls successfully connected to agents within a specified period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CXV2.6_Total_Calls_Answered_by_Others'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The total number of incoming calls answered by agents other than the primary recipient within a specified period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CXV2.7_Total_Number_of_Calls_Received'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The total count of inbound calls handled by a call center or phone system during a specific period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CXV2.8_Total_Unanswered_Calls'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The number of inbound calls not answered by agents within a specified period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CX_V2+V3.1_Total_Answered_Calls'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Total number of inbound and outbound calls successfully connected and answered by agents during a specified period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CX_V2+V3.2_3CX_Total_Unanswered_Calls'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Total number of incoming calls that were not answered during a specific period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CX_V2+V3.5_Total_Answered__Enquiries_by_Agent'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Total number of customer inquiries successfully handled by an agent across specified system versions." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CX_V2+V3.4_Total_Calls_Answered_by_Others'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Total number of inbound calls answered by agents other than the initial recipient during a specified period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CX_V2+V3.3_Total_Number_of_Calls_Received'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Count of all incoming calls handled by the system during a specific period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_B.1.1.Occupancy_Budget_WeekendWed'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Projected weekend occupancy rate based on Wednesday data, used for financial planning and resource allocation in hospitality management." ;
+    rdfs:label "KPI" .
+
+mmcg:'_B.1.2.Occupancy_Actual_Vs_Budget_WeekendWed'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Compares actual weekend occupancy rates on Wednesdays against budgeted targets to evaluate performance and identify variances." ;
+    rdfs:label "KPI" .
+
+mmcg:'_O.5.1.Weekly_KPI_Weekend_Occupancy_Actual_Past_Budget_Future'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of weekend occupancy achieved compared to past performance, budget targets, and future projections on a weekly basis." ;
+    rdfs:label "KPI" .
+
+mmcg:'_B.1.1.Occupancy_Budget_WeekendWedPercent'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of budgeted occupancy achieved on weekends, calculated from Wednesday's forecast data." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_O.5.1.Weekly_KPI_Weekend_Occupancy_Actual_Past_Budget_FuturePercent'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage comparing actual weekend occupancy to budgeted targets over past and future weeks, used to assess performance against goals." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_3CXV3.2.2Average_Answered_Calls'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The total number of answered calls divided by the number of answered calls sessions during a specific period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CXV2.2_Average_Answered_Calls'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The average number of inbound calls successfully answered by agents within a specified period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_E.1.1.New_Enquiries_SPLY'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Number of new customer inquiries received during the same period last year." ;
+    rdfs:label "KPI" .
+
+mmcg:'_E.1.2.New_Enquiries_YoY'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Year-over-year percentage change in the number of new customer inquiries received during a specific period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_CH.1.1.CCGValidCAccount'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "A valid customer account verified for credit and compliance checks within the financial system." ;
+    rdfs:label "KPI" .
+
+mmcg:'_CH.2.1.NurseNonCCGValidFAccount'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Number of valid nurse accounts not affiliated with Clinical Commissioning Groups, used for healthcare service tracking and management purposes." ;
+    rdfs:label "KPI" .
+
+mmcg:'_CH.2.2.ResidentNoValidFAccount'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Count of residents without a valid financial account linked to their profile or transactions." ;
+    rdfs:label "KPI" .
+
+mmcg:'_CH.1.2.ResidentsNoValidCAccount'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Number of residents without a valid credit account in the specified period or context." ;
+    rdfs:label "KPI" .
+
+mmcg:'_Resident_Count'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Number of individuals residing in a specific area or location during a defined time period, used for demographic and planning purposes." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CXV3.9.2_Total_Answered_Calls_by_MMCG_Agents'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Total number of calls successfully answered by MMCG agents within the specified period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CXV3.9.3_Total_Answered_Calls_by_Connect_Agents'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Number of calls successfully answered by connect agents within a specified period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_3CXV3.9.4_PercentAnswered_Calls_by_Connect_Agents'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of inbound calls answered by agents who successfully connected with customers." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_3CXV3.9.5_PercentAnswered_Calls_by_MMCG_Agents'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of incoming calls handled successfully by MMCG agents without abandonment or transfer." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_E.1.MOMNewEnquiries_Diff'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Difference in the number of new enquiries compared to the previous month, indicating growth or decline in customer interest." ;
+    rdfs:label "KPI" .
+
+mmcg:'_E.1.3.New_Enquiries_SPLLY'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Number of new customer inquiries received during the specified period, compared to the same period last year." ;
+    rdfs:label "KPI" .
+
+mmcg:Blank
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "No information provided to define. Please specify the term you want defined." ;
+    rdfs:label "KPI" .
+
+mmcg:'_B.1.2.Occupancy_Actual_Vs_Budget_WeekendWedPercent'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Comparison of actual weekend occupancy rates against budgeted targets, expressed as a percentage for Wednesdays." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_K.01.This_Week_Occupancy'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of available units or spaces occupied during the current week in a given property or facility." ;
+    rdfs:label "KPI" .
+
+mmcg:'_K.01.3rd_Week_Occupancy'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of available space occupied during the third week of the month, indicating utilization levels for that specific period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_K.01.4th_Week_Occupancy'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of available units occupied during the fourth week of the month within a given property or portfolio." ;
+    rdfs:label "KPI" .
+
+mmcg:'_K.01.2nd_Week_Occupancy'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of available space occupied during the second week of a measurement period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_K.01.5th_Week_Occupancy'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of available space occupied by tenants during the fifth week of the month." ;
+    rdfs:label "KPI" .
+
+mmcg:'_K.01.6th_Week_Occupancy'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of available units occupied during the sixth week of a reporting period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_K.01.This_Week_Occupancy_budget'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Planned percentage of space utilization for the current week based on allocated resources and strategic targets." ;
+    rdfs:label "KPI" .
+
+mmcg:'_K.01.This_Week_Occupancy_budget_diff'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Difference between actual occupancy and budgeted occupancy for the current week, indicating performance against occupancy targets." ;
+    rdfs:label "KPI" .
+
+mmcg:'_K.01.This_Week_Occupancy_budgetPercent'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of available occupancy filled during the current week compared to the planned or target occupancy level." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_K.01.This_Week_OccupancyPercent'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of available space utilized during the current week." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_K.01.2nd_Week_OccupancyPercent'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of available units or spaces that are occupied during the second week of the measurement period." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_K.01.3rd_Week_OccupancyPercent'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of available space utilized during the third week of the month." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_K.01.4th_Week_OccupancyPercent'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of available units or spaces occupied during the fourth week of the month." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_K.01.This_Week_Occupancy_budget_diffPercent'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Difference in occupancy rate percentage between actual performance and budgeted expectations for the current week." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_K.01.5th_Week_OccupancyPercent'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of available space occupied during the fifth week of the period, indicating utilization efficiency for that specific timeframe." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_K.01.6th_Week_OccupancyPercent'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of available units occupied during the sixth week of a specific period, indicating short-term occupancy performance." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_K.01.Next_Week_Occupancy_budget'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Projected percentage of space or resources expected to be utilized in the upcoming week based on budgeted targets." ;
+    rdfs:label "KPI" .
+
+mmcg:'_K.01.Next_Week_Occupancy_budgetPercent'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Projected percentage of space planned to be occupied in the upcoming week based on budgeted targets." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_K.01.This_Week_Bed_Capacity'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Total number of beds available for patient use during the current week." ;
+    rdfs:label "KPI" .
+
+mmcg:'_K.01.Last_6_weeks_occupancy_movement'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Change in occupancy rate over the past six weeks, indicating trends in space utilization or property tenancy levels." ;
+    rdfs:label "KPI" .
+
+mmcg:'_T.3.1.WOWWedOccupancyDiffTemp_Tobe_delted'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Difference in occupancy rates on Wednesdays compared week-over-week, indicating changes in space utilization or customer presence." ;
+    rdfs:label "KPI" .
+
+mmcg:'_T.3.1.WOWWedOccupancyDiff_AndTextTemp_to_be_deleted'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Difference in occupancy rates on Wednesdays week-over-week, indicating changes in utilization compared to the previous week." ;
+    rdfs:label "KPI" .
+
+mmcg:'_O.3.1.WOWWedOccupancy_Append_Diff'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Difference in Wednesday occupancy rates compared to the previous week, indicating week-over-week changes for that specific weekday." ;
+    rdfs:label "KPI" .
+
+mmcg:'_O.3.1.WOWWedOccupancy_Append_Diff_AndText'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Difference and additional notes on Wednesday weekly occupancy rates compared to the previous week." ;
+    rdfs:label "KPI" .
+
+mmcg:'_O.5.MonthlyAverageOccupancy'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The average percentage of occupied units or spaces within a property over a month." ;
+    rdfs:label "KPI" .
+
+mmcg:'_O.5.2.MonthlyAverageOccupancyPercent'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The average percentage of occupied units or spaces over a month, indicating utilization efficiency." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_V.4.MonthendAverage_BedVacancy'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Average percentage of unoccupied beds calculated at the end of each month over a specified period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_F.1.1.DirectDebitCount'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The total number of transactions processed through direct debit payments within a specified period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_F.1.1.ResidentCountIP_Account_Table'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The total number of individuals registered or residing at a specific address or within a household in the account data." ;
+    rdfs:label "KPI" .
+
+mmcg:'_F.1.1.DirectDebitPercent'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "The percentage of total payments collected automatically from customer bank accounts via direct debit transactions." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_B.6.1.Occupancy_Budget_Monthly'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Planned percentage of occupied rentable space for a given month, used to forecast revenue and optimize facility management." ;
+    rdfs:label "KPI" .
+
+mmcg:'_B.6.3.Occupancy_Budget_MonthlyPercent'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage of utilized space compared to total available space as planned in the monthly budget." ;
+    rdfs:label "Percentage" .
+
+mmcg:'_B.6.2.Occupancy_Budget_MonthlyVar'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Monthly variance between actual and budgeted occupancy rates, indicating deviations in space utilization efficiency for the specified period." ;
+    rdfs:label "KPI" .
+
+mmcg:'_B.6.4.Occupancy_Budget_MonthlyPercentVar'
+    rdf:type owl:NamedIndividual ;
+    rdfs:comment "Percentage variance between actual and budgeted occupancy rates for a given month, indicating performance against planned utilization targets." ;
+    rdfs:label "Percentage" .
+
+mmcg:Supplier mmcg:Provides_Services_To mmcg:Care_Home_Mapping .
+mmcg:Purchase_Order mmcg:Purchase_Order_Is_Issued_To_Supplier mmcg:Supplier .
+mmcg:Supplier mmcg:Belongs_To mmcg:Supplier .
+mmcg:Care_Home_Mapping mmcg:Is_Associated_With mmcg:Mapping_Email .
+mmcg:Purchase_To_Pay_Link mmcg:Purchase_To_Pay_Creates_Purchase_Order mmcg:Purchase_Order .
+mmcg:Purchase_Order_Line mmcg:Purchase_Order_Line_Belongs_To_Purchase_Order mmcg:Purchase_Order .
+mmcg:Purchase_Order mmcg:Purchase_Order_Has_Date mmcg:Date .
+mmcg:Supplier mmcg:Creates mmcg:Purchase_Order .
+mmcg:Task_Assignment mmcg:Is_Associated_With mmcg:Purchase_Order .
+mmcg:Requisition mmcg:Creates mmcg:Purchase_Order .
+mmcg:Task_Assignment mmcg:Creates mmcg:Requisition .
+mmcg:Invoice mmcg:Invoice_Has_Date mmcg:Date .
+mmcg:Location mmcg:Is_Hierarchically_Related_To mmcg:Location .
+mmcg:Occupancy mmcg:Occupancy_Belongs_To_Resident mmcg:Resident .
+mmcg:Care_Home_Mapping mmcg:Care_Home_Mapping_Belongs_To_Location mmcg:Location .
+mmcg:Occupancy mmcg:Occupancy_Occurs_On_Date mmcg:Date .
+mmcg:Room mmcg:Room_Belongs_To_Location mmcg:Location .
+mmcg:Goods_Receipt mmcg:Goods_Receipt_Belongs_To_Location mmcg:Location .
+mmcg:Resident mmcg:Resides_In mmcg:Room .
+mmcg:Task_Assignment mmcg:Generates mmcg:Invoice .
+mmcg:Invoice_Line mmcg:Invoice_Line_Belongs_To_Invoice mmcg:Invoice .
+mmcg:Care_Home_Mapping mmcg:Belongs_To mmcg:Care_Home_Mapping .
+mmcg:Invoice mmcg:Is_Matched_To mmcg:Invoice .
+mmcg:Invoice_Line mmcg:Invoice_Line_Is_Matched_To_Care_Home_Mapping mmcg:Care_Home_Mapping .
+mmcg:Purchase_To_Pay_Link mmcg:Purchase_To_Pay_Generates_Invoice mmcg:Invoice .
+mmcg:Budget mmcg:Budget_Funds mmcg:Purchase_Order_Line .
+mmcg:Purchase_To_Pay_Link mmcg:Purchase_To_Pay_Generates_Deviation mmcg:Deviation .
