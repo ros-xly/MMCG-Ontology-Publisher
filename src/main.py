@@ -53,6 +53,11 @@ output_file = Path(
     r"C:\Users\ros.crossley\OneDrive - MMCG\Documents\Github Projects\MMCG-Ontology-Publisher\outputs\MMCG_P2P_Ontology.ttl"
 )
 
+output_file.parent.mkdir(
+    parents=True,
+    exist_ok=True
+)
+
 output_file.write_text(
 
     ttl,
