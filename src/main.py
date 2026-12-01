@@ -1,10 +1,22 @@
+from pathlib import Path
+
 from parser.workbook_parser import (
     parse_workbook
 )
 
+from ontology.ttl_generator import (
+    generate_ttl
+)
 
-workbook_path = input(
-    "Workbook Path: "
+
+workbook_path = (
+
+    input(
+        "Workbook Path: "
+    )
+    .strip()
+    .strip('"')
+
 )
 
 entities, measures, relationships = (
@@ -25,4 +37,30 @@ print(
 
 print(
     f"Relationships: {len(relationships)}"
+)
+
+ttl = generate_ttl(
+
+    entities,
+
+    measures,
+
+    relationships
+
+)
+
+output_file = Path(
+    r"C:\Users\ros.crossley\OneDrive - MMCG\Documents\Github Projects\MMCG-Ontology-Publisher\outputs\MMCG_P2P_Ontology.ttl"
+)
+
+output_file.write_text(
+
+    ttl,
+
+    encoding="utf-8"
+
+)
+
+print(
+    f"\nTTL File Created:\n{output_file}"
 )
