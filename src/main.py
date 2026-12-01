@@ -1,0 +1,3 @@
+print(
+    "MMCG Ontology Publisher"
+)
