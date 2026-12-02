@@ -1,5 +1,4 @@
 import re
-from collections import defaultdict
 
 
 def clean_name(value):
@@ -7,10 +6,10 @@ def clean_name(value):
     if value is None:
         return "Unknown"
 
-    value = str(value)
+    value = str(value).strip()
 
     value = re.sub(
-        r'[^A-Za-z0-9]',
+        r'[^A-Za-z0-9_]',
         '_',
         value
     )
@@ -47,74 +46,27 @@ def generate_ttl(
 
     lines = []
 
+    #
+    # Prefixes
+    #
+
     lines.extend(
         [
-            "@prefix mmcg: <https://ontology.mmcg.co.uk/> .",
             "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .",
-            "@prefix owl: <http://www.w3.org/2002/07/owl#> .",
             "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .",
-            "",
+            "@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .",
+            "@prefix owl: <http://www.w3.org/2002/07/owl#> .",
+            "@prefix skos: <http://www.w3.org/2004/02/skos/core#> .",
+            "@prefix fabric: <https://ontology.mmcg.co.uk#> .",
+            ""
         ]
     )
 
     #
-    # Build lookup metadata
+    # ENTITY CLASSES
     #
 
-    entity_fields = defaultdict(list)
-    entity_synonyms = defaultdict(set)
-    entity_measures = defaultdict(list)
-
-    for field in fields:
-
-        entity_fields[field.entity].append(
-            field
-        )
-
-        for synonym in field.synonyms:
-
-            if synonym:
-
-                entity_synonyms[
-                    field.entity
-                ].add(
-                    synonym
-                )
-
-    entity_names = [
-        entity.name
-        for entity in entities
-    ]
-
-    #
-    # KPI Mapping
-    #
-
-    for measure in measures:
-
-        measure_name = (
-            measure.name.lower()
-        )
-
-        for entity_name in entity_names:
-
-            if (
-                entity_name.lower().replace(
-                    " ",
-                    ""
-                )
-                in measure_name
-            ):
-
-                entity_measures[
-                    entity_name
-                ].append(
-                    measure
-                )
-
-    #
-    # ENTITIES
-    #
+    entity_names_done = set()
 
     for entity in entities:
 
@@ -122,102 +74,116 @@ def generate_ttl(
             entity.name
         )
 
-        description_parts = []
+        if entity_name in entity_names_done:
+            continue
 
-        #
-        # Fields
-        #
-
-        fields_for_entity = (
-            entity_fields.get(
-                entity.name,
-                []
-            )
+        entity_names_done.add(
+            entity_name
         )
 
-        if fields_for_entity:
+        lines.extend(
+            [
+                f"fabric:{entity_name} a owl:Class ;",
+                f'    rdfs:label "{clean_text(entity.name)}" .',
+                ""
+            ]
+        )
 
-            description_parts.append(
-                "Fields:"
+    #
+    # DATATYPE PROPERTIES
+    #
+
+    properties_done = set()
+
+    for field in fields:
+
+        property_name = clean_name(
+            field.field
+        )
+
+        if property_name in properties_done:
+            continue
+
+        properties_done.add(
+            property_name
+        )
+
+        entity_name = clean_name(
+            field.entity
+        )
+
+        lines.append(
+            f"fabric:{property_name} a owl:DatatypeProperty ;"
+        )
+
+        lines.append(
+            f"    rdfs:domain fabric:{entity_name} ;"
+        )
+
+        lines.append(
+            f'    rdfs:label "{clean_text(field.field)}" ;'
+        )
+
+        #
+        # Definition
+        #
+
+        if field.definition:
+
+            lines.append(
+                f'    rdfs:comment "{clean_text(field.definition)}" ;'
             )
-
-            for field in sorted(
-                fields_for_entity,
-                key=lambda x: x.field
-            )[:30]:
-
-                description_parts.append(
-                    f"- {field.field}"
-                )
 
         #
         # Synonyms
         #
 
-        synonyms = sorted(
-            list(
-                entity_synonyms.get(
-                    entity.name,
-                    []
+        if field.synonyms:
+
+            for synonym in field.synonyms:
+
+                synonym = clean_text(
+                    synonym
                 )
-            )
+
+                if synonym:
+
+                    lines.append(
+                        f'    skos:altLabel "{synonym}" ;'
+                    )
+
+        lines.append(
+            "    rdfs:range xsd:string ."
         )
 
-        if synonyms:
-
-            description_parts.append(
-                ""
-            )
-
-            description_parts.append(
-                "Business Terms:"
-            )
-
-            for synonym in synonyms[:30]:
-
-                description_parts.append(
-                    f"- {synonym}"
-                )
-
-        #
-        # Measures
-        #
-
-        measures_for_entity = (
-            entity_measures.get(
-                entity.name,
-                []
-            )
+        lines.append(
+            ""
         )
 
-        if measures_for_entity:
+    #
+    # MEASURES
+    #
 
-            description_parts.append(
-                ""
-            )
+    measures_done = set()
 
-            description_parts.append(
-                "Measures:"
-            )
+    for measure in measures:
 
-            for measure in measures_for_entity:
+        measure_name = clean_name(
+            measure.name
+        )
 
-                description_parts.append(
-                    f"- {measure.name}"
-                )
+        if measure_name in measures_done:
+            continue
 
-        description = clean_text(
-            " ".join(
-                description_parts
-            )
+        measures_done.add(
+            measure_name
         )
 
         lines.extend(
             [
-                f"mmcg:{entity_name}",
-                "    rdf:type owl:Class ;",
-                f'    rdfs:label "{clean_text(entity.name)}" ;',
-                f'    rdfs:comment "{description}" .',
+                f"fabric:{measure_name} a owl:Class ;",
+                f'    rdfs:label "{clean_text(measure.name)}" ;',
+                f'    rdfs:comment "{clean_text(measure.definition)}" .',
                 ""
             ]
         )
@@ -226,73 +192,58 @@ def generate_ttl(
     # RELATIONSHIPS
     #
 
-    lines.append(
-        "# OBJECT PROPERTIES"
-    )
-
-    lines.append(
-        ""
-    )
-
-    seen_relationships = set()
+    relationships_done = set()
 
     for relationship in relationships:
 
-        relation = clean_name(
-            relationship.relationship
-        )
-
-        if relation in seen_relationships:
-            continue
-
-        seen_relationships.add(
-            relation
-        )
-
-        lines.extend(
-            [
-                f"mmcg:{relation}",
-                "    rdf:type owl:ObjectProperty ;",
-                f'    rdfs:comment "{clean_text(relationship.description)}" .',
-                ""
-            ]
-        )
-
-    #
-    # LINKS
-    #
-
-    lines.append(
-        "# RELATIONSHIP LINKS"
-    )
-
-    lines.append(
-        ""
-    )
-
-    for relationship in relationships:
-
-        source = clean_name(
+        source_entity = clean_name(
             relationship.source_entity
         )
 
-        relation = clean_name(
-            relationship.relationship
-        )
-
-        target = clean_name(
+        target_entity = clean_name(
             relationship.target_entity
         )
 
-        lines.extend(
-            [
-                f"mmcg:{source}",
-                f"    mmcg:{relation}",
-                f"    mmcg:{target} .",
-                ""
-            ]
+        rel_name = clean_name(
+            relationship.relationship
         )
 
-    return "\n".join(
-        lines
-    )
+        property_name = (
+            f"{source_entity}_to_{target_entity}"
+        )
+
+        if property_name in relationships_done:
+            continue
+
+        relationships_done.add(
+            property_name
+        )
+
+        lines.append(
+            f"fabric:{property_name} a owl:ObjectProperty ;"
+        )
+
+        lines.append(
+            f"    rdfs:domain fabric:{source_entity} ;"
+        )
+
+        lines.append(
+            f'    rdfs:label "{clean_text(relationship.relationship)}" ;'
+        )
+
+        lines.append(
+            f"    rdfs:range fabric:{target_entity} ;"
+        )
+
+        if relationship.description:
+
+            lines.append(
+                f'    rdfs:comment "{clean_text(relationship.description)}" ;'
+            )
+
+        # replace last ; with .
+        lines[-1] = lines[-1].rstrip(";") + " ."
+
+        lines.append("")
+    
+    return "\n".join(lines)
