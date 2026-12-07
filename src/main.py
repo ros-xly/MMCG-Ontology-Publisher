@@ -9,60 +9,110 @@ from ontology.ttl_generator import (
 )
 
 
-workbook_path = (
-    input(
-        "Workbook Path: "
+def main():
+
+    #
+    # Get workbook path
+    #
+
+    workbook_path = (
+        input("Workbook Path: ")
+        .strip()
+        .strip('"')
     )
-    .strip()
-    .strip('"')
-)
 
-(
-    entities,
-    fields,
-    measures,
-    relationships
-) = parse_workbook(
-    workbook_path
-)
+    workbook_file = Path(
+        workbook_path
+    )
 
-print(
-    f"\nEntities: {len(entities)}"
-)
+    #
+    # Parse workbook
+    #
 
-print(
-    f"Fields: {len(fields)}"
-)
+    (
+        entities,
+        fields,
+        measures,
+        relationships
+    ) = parse_workbook(
+        workbook_path
+    )
 
-print(
-    f"Measures: {len(measures)}"
-)
+    #
+    # Summary statistics
+    #
 
-print(
-    f"Relationships: {len(relationships)}"
-)
+    print(
+        f"\nEntities: {len(entities)}"
+    )
 
-ttl = generate_ttl(
-    entities,
-    fields,
-    measures,
-    relationships
-)
+    print(
+        f"Fields: {len(fields)}"
+    )
 
-output_file = Path(
-    r"C:\Users\ros.crossley\OneDrive - MMCG\Documents\Github Projects\MMCG-Ontology-Publisher\outputs\MMCG_P2P_Ontology.ttl"
-)
+    print(
+        f"Measures: {len(measures)}"
+    )
 
-output_file.parent.mkdir(
-    parents=True,
-    exist_ok=True
-)
+    print(
+        f"Relationships: {len(relationships)}"
+    )
 
-output_file.write_text(
-    ttl,
-    encoding="utf-8"
-)
+    #
+    # Generate ontology
+    #
 
-print(
-    f"\nTTL File Created:\n{output_file}"
-)
+    ttl = generate_ttl(
+        entities,
+        fields,
+        measures,
+        relationships
+    )
+
+    #
+    # Build output file name
+    #
+    # Example:
+    # P2P Test Ontology Workbook.xlsx
+    # ->
+    # P2P Test Ontology Workbook_Final_Ontology_TTL.ttl
+    #
+
+    output_filename = (
+        f"{workbook_file.stem}_Final_Ontology_TTL.ttl"
+    )
+
+    output_folder = Path(
+        r"C:\Users\ros.crossley\OneDrive - MMCG\Documents\Github Projects\MMCG-Ontology-Publisher\outputs"
+    )
+
+    output_folder.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    output_file = (
+        output_folder /
+        output_filename
+    )
+
+    #
+    # Save file
+    #
+
+    output_file.write_text(
+        ttl,
+        encoding="utf-8"
+    )
+
+    #
+    # Confirmation
+    #
+
+    print(
+        f"\nTTL File Created:\n{output_file}"
+    )
+
+
+if __name__ == "__main__":
+    main()
